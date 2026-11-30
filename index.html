@@ -1009,6 +1009,26 @@ input:focus,select:focus,textarea:focus{border-color:#6d5cf0}
 .updbar.on{transform:translate(-50%,0)}.updbar span{flex:1}.updbar b{color:var(--cyan)}
 .updbar button{min-height:40px;padding:0 14px;border-radius:12px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);color:#fff;font-weight:700;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* v11.0 目標XP・ライフクエスト・いいこと */
+.pring.gl b{font-size:28px}.pring .gt{display:block;font:800 10px "Inter",sans-serif;letter-spacing:.12em;color:var(--gold);margin-top:5px}
+.gtiers{display:flex;gap:6px;margin-top:2px}.gtiers i{flex:1;font-style:normal;text-align:center;padding:5px 2px;border-radius:9px;border:1px solid var(--line);font:700 11px "Inter","Noto Sans JP",sans-serif;color:var(--mute)}
+.gtiers i.on{color:#0b0b0b;background:linear-gradient(90deg,#22d3ee,#f5c451);border-color:transparent}
+.bonus .gtl{display:grid;gap:4px;font-size:13px}.bonus .gtl em{font-style:normal}.bonus .gtl em.on{color:var(--gold)}
+.groute{font-size:12px;color:var(--mute);margin:-4px 4px 8px}
+.xgset{display:flex;align-items:center;justify-content:center;gap:18px}.xgset button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:26px}
+.xgset div{text-align:center;line-height:1}.xgset b{font:700 40px "Inter",sans-serif}.xgset small{display:block;color:var(--mute);margin-top:4px}
+.xgpre{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px}.xgpre button{padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--ink2);font-size:13px}.xgpre button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}
+.lqc{display:flex;gap:12px;align-items:center;padding:12px 14px;margin:0 0 10px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.lqc .lqi{width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.lqc>div{flex:1;min-width:0}.lqc b{display:block;font-size:15px}.lqc small{font-size:12px;color:var(--mute)}
+.lqc .go{flex:none}.lqc .x{flex:none;background:none;border:0;color:var(--mute);font-size:12px;padding:6px}
+.lqtop{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.lqtop div{padding:10px 4px;border-radius:12px;background:var(--card2)}.lqtop small{display:block;font-size:11px;color:var(--mute)}.lqtop b{font:700 22px "Inter",sans-serif}
+.lqsug{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.lqsug button{padding:7px 11px;border-radius:99px;border:1px dashed var(--line);background:none;color:var(--ink2);font-size:12.5px}
+.lqd{padding:10px 0;border-bottom:1px solid var(--line)}.lqd:last-child{border:0}.lqd b{display:block;font-size:14px}.lqd small{color:var(--mute);font-size:12px}.lqd p{margin:4px 0 0;font-size:13px;color:var(--ink2)}
+.xfcard.lq{border-color:#c084fc88}.xfcard.lq small{color:#c084fc}
+.xfcard.gtd{border-color:#39ff9a66}.gtin{display:grid;gap:6px;margin-top:8px}.gtin input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:15px}
+.xgood{margin-top:10px;padding:10px 12px;border-radius:12px;background:#0b2018;border:1px solid #1f5c3f}.xgood small{display:block;font-size:11px;color:#39ff9a;letter-spacing:.1em}.xgood li{font-size:14px;margin:2px 0}.xgood ul{margin:4px 0 0;padding-left:18px}
 </style>
 </head>
 <body>
@@ -1261,6 +1281,18 @@ input:focus,select:focus,textarea:focus{border-color:#6d5cf0}
     <div class="panel" id="rwhist"></div>
   </section>
 
+  <!-- ライフクエスト -->
+  <section class="view" id="v-life" hidden>
+    <h2 style="margin-top:4px">ライフクエスト <small>人生でやりたいこと</small></h2>
+    <div class="panel" id="lqtop"></div>
+    <h2>挑戦中の冒険</h2>
+    <div id="lqlist"></div>
+    <h2>冒険を追加</h2>
+    <div class="panel" id="lqform"></div>
+    <h2>叶えた冒険</h2>
+    <div class="panel" id="lqdone"></div>
+  </section>
+
   <!-- 分析 -->
   <section class="view" id="v-analysis" hidden>
     <h2 style="margin-top:4px">分野別の達成（直近8週） <small>1本＝1週</small></h2>
@@ -1308,9 +1340,11 @@ input:focus,select:focus,textarea:focus{border-color:#6d5cf0}
 
   <!-- 設定 -->
   <section class="view" id="v-settings" hidden>
-    <h2 style="margin-top:4px">難易度</h2>
+    <h2 style="margin-top:4px">1日の目標XP</h2>
+    <div class="panel" id="goalset"></div>
+    <h2>難易度</h2>
     <div class="panel">
-      <label class="sw"><span>ハードモード<br><small style="color:var(--mute)">目標が2週先に進み、獲得XPが1.5倍。ただし達成できなかったクエスト1つにつき翌日 −5 XP（1日最大 −20 XP）</small></span><input type="checkbox" id="hard"></label>
+      <label class="sw"><span>ハードモード<br><small style="color:var(--mute)">目標が2週先に進み、獲得XPが1.5倍。ただし1日の目標XPに届かなかった日は翌日 −5〜−20 XP（足りなかった分に応じて）</small></span><input type="checkbox" id="hard"></label>
     </div>
     <h2>プログラムのクエスト <small id="pcount"></small></h2>
     <div class="panel" id="plist"></div>
@@ -1452,7 +1486,7 @@ const CARDS=[
 ];
 const BOSSES=[['寝坊スライム','#7ad0ff'],['ダラけゴーレム','#b49a7a'],['通知コウモリ','#c084fc'],['先延ばしドラゴン','#fb923c'],['夜ふかしフクロウ','#818cf8'],['言い訳ミミック','#f5c451'],['三日坊主の亡霊','#d0d6e6'],['ぐうたら大王','#39ff9a'],['迷いの霧','#a0a8c0'],['惰性の巨人','#ff6b8a']];
 const ACH=[
- ['first','最初の一歩','初めてクエストを達成'],['allclear','完全攻略','1日のクエストを全部達成'],['streak7','7日の炎','7日連続で達成'],['streak21','21日の壁','21日連続で達成'],
+ ['first','最初の一歩','初めてクエストを達成'],['allclear','目標達成','1日の目標XPに到達'],['limit','限界突破','1日の目標XPの2倍を獲得'],['lq1','人生の冒険者','ライフクエストを1つ叶える'],['streak7','7日の炎','7日連続で達成'],['streak21','21日の壁','21日連続で達成'],
  ['days66','66日の到達者','達成した日が合計66日'],['lv5','一人前','レベル5に到達'],['lv10','熟練者','レベル10に到達'],['lv50','上位冒険者','レベル50に到達'],['lv100','頂点・Sランク','レベル100に到達'],['km100','100kmランナー','1か月で100km走る'],
  ['journal7','日誌の書き手','日誌を7日分書く'],['boss1','初陣の勝利','週ボスを初めて倒す'],['card10','カード収集家','カードを10枚集める'],['focus5','集中の達人','集中タイマーを5回完走'],
  ['study10','学びの探求者','スキル学習が合計10時間'],['skill5','スキル中級者','いずれかのスキルがLv.5に到達'],
@@ -1664,21 +1698,42 @@ function syncBounty(){
   else if(b.got<b.n&&B.day===cur&&S.log[cur]&&S.log[cur]._wk){delete S.log[cur]._wk;B.day=null}
 }
 
+/* ---- v11.0 1日の目標XP：クエストを全部やらなくても、XPの合計で目標達成 ---- */
+const questSum=()=>todays().filter(q=>!q.orphan).reduce((a,q)=>a+q.xp,0);
+const autoGoal=()=>Math.max(30,Math.round(questSum()*.55/10)*10);
+const dailyGoal=()=>S.goalXP>0?S.goalXP:autoGoal();
+const goalOf=d=>(S.goalLog&&S.goalLog[d])||dailyGoal();
+const baseXP=d=>Object.entries(S.log[d]||{}).reduce((a,[k,e])=>a+(k==='_goal'||!(e.xp>0)?0:e.xp),0);
+const GTIERS=[[1,'DAILY GOAL CLEAR','目標達成',10],[1.5,'OVERDRIVE','オーバードライブ',15],[2,'LIMIT BREAK','限界突破',25]];
+const goalTier=d=>{const g=goalOf(d),x=baseXP(d);let t=0;GTIERS.forEach((T,i)=>{if(x>=g*T[0])t=i+1});return t};
+const goalMet=d=>goalTier(d)>=1;
+const goalLeft=d=>Math.max(0,goalOf(d)-baseXP(d));
+function goalStreak(){let d=cur,n=0;if(!goalMet(d))d=addDays(d,-1);while(d>=S.start&&goalMet(d)){n++;d=addDays(d,-1)}return n}
+/* 目標まで最短で届くクエストの組み合わせ（XPの大きい順に積む） */
+function goalRoute(){const day=S.log[cur]||{},left=goalLeft(cur);if(!left)return{left:0,qs:[]};
+  const pool=todays().filter(q=>!q.orphan&&!day[q.id]).concat(sideToday().filter(q=>!day[q.id])).sort((a,b)=>b.xp-a.xp);
+  const qs=[];let s=0;for(const q of pool){if(s>=left)break;qs.push(q);s+=q.xp}return{left,qs,ok:s>=left}}
+function fxSoon(fn){const o=$('lvup');if(o&&o.classList.contains('on'))setTimeout(fn,2500);else fn()}
 function syncBonus(){
+  S.goalLog=S.goalLog||{};S.goalLog[cur]=dailyGoal();
   const day=S.log[cur];if(!day)return;
-  const qs=todays().filter(q=>!q.orphan),all=qs.length>=3&&qs.every(q=>day[q.id]);
-  if(all&&!day._all)day._all={xp:10,name:'全クエスト達成ボーナス'};
-  if(!all&&day._all)delete day._all;
+  if(day._all)delete day._all;
+  const t=goalTier(cur);
+  if(t>0)day._goal={xp:GTIERS.slice(0,t).reduce((a,T)=>a+T[3],0),name:'目標XPボーナス（'+GTIERS[t-1][2]+'）',tier:t};
+  else if(day._goal)delete day._goal;
+  S.goalTold=S.goalTold||{};
+  if(t>(S.goalTold[cur]||0)){S.goalTold[cur]=t;const T=GTIERS[t-1],g=goalOf(cur);
+    setTimeout(()=>fxSoon(()=>showFx(T[1],T[2],t===1?'今日の目標 '+g+' XP に到達！':'目標の'+T[0]+'倍（'+Math.round(g*T[0])+' XP）を突破','ボーナス +'+T[3]+' XP'+(t<3?'・次は '+Math.round(g*GTIERS[t][0])+' XPで「'+GTIERS[t][2]+'」':''),true)),900)}
 }
 /* ハードモードのペナルティ：前日までの未達成を締める */
 function applyPenalties(){
   if(!hard()){S.penChecked=null;return}
   const y=addDays(cur,-1);
   if(!S.penChecked){S.penChecked=y;return}
-  let d=addDays(S.penChecked,1),guard=0;const n=progCount();
+  let d=addDays(S.penChecked,1),guard=0;
   while(d<=y&&guard++<400){
-    if(d>=S.start&&!(S.log[d]&&S.log[d]._pen)&&!(S.shieldUsed&&S.shieldUsed[d])){const miss=Math.max(0,n-mainEntries(S.log[d]).length);
-      if(miss>0)(S.log[d]||(S.log[d]={}))._pen={xp:-Math.round(5*Math.min(miss,4)*(hasPerk('grit')?.5:1)),name:'ハードモードのペナルティ',miss}}
+    if(d>=S.start&&!(S.log[d]&&S.log[d]._pen)&&!(S.shieldUsed&&S.shieldUsed[d])){const g=goalOf(d),short=Math.max(0,g-baseXP(d));
+      if(short>0)(S.log[d]||(S.log[d]={}))._pen={xp:-Math.round(Math.max(5,Math.ceil(short/g*4)*5)*(hasPerk('grit')?.5:1)),name:'ハードモードのペナルティ',short}}
     d=addDays(d,1);
   }
   S.penChecked=y;
@@ -1694,14 +1749,14 @@ function cardOfDay(){
 function achState(){
   const lv=levelOf(totalXP()),months=[...new Set(Object.keys(S.log).map(d=>d.slice(0,7)))];
   const days=Object.keys(S.log).filter(d=>entries(S.log[d]).length).length;
-  return{first:days>0,allclear:Object.values(S.log).some(d=>d._all),streak7:bestStreak()>=7,streak21:bestStreak()>=21,days66:days>=66,
+  return{first:days>0,allclear:Object.values(S.log).some(d=>d._all||d._goal),limit:Object.values(S.log).some(d=>d._goal&&d._goal.tier>=3),lq1:(S.life||[]).some(x=>x.done),streak7:bestStreak()>=7,streak21:bestStreak()>=21,days66:days>=66,
     lv5:lv>=5,lv10:lv>=10,lv50:lv>=50,lv100:lv>=100,km100:months.some(m=>kmIn(m)>=100),journal7:Object.keys(S.journal).length>=7,boss1:Object.keys(S.boss).length>=1,
     card10:Object.keys(S.cards).length>=10,focus5:S.focusCount>=5,
     study10:S.study.reduce((a,r)=>a+r.min,0)>=600,meal7:new Set((S.meals||[]).map(m=>m.date)).size>=7,dex5:Object.keys(dexCounts()).length>=5,book1:(S.books||[]).some(b=>b.status==='done'),goal1:(S.goals||[]).some(g=>g.ms.length&&g.ms.every(m=>m.done)),skill5:S.skills.some(k=>skLv(skMin(k.id))>=5)};
 }
 /* 変化のあとに：ボス討伐・実績解除 */
 function afterChange(){
-  if(S.profile)storyToday();syncEnc();syncBounty();syncVow();syncFirst();syncStory();syncPet();syncBet();syncPR();refillShield();checkClassUp();
+  syncBonus();if(S.profile)storyToday();syncEnc();syncBounty();syncVow();syncFirst();syncStory();syncPet();syncBet();syncPR();refillShield();checkClassUp();
   const b=bossInfo();
   if(b.dmg>=b.hp&&!S.boss[b.w]){
     S.boss[b.w]=cur;
@@ -1753,13 +1808,13 @@ function renderToday(){
   const v=S.profile&&S.profile.vision;
   $('vision').hidden=!v;if(v)$('vision').innerHTML='<span>なりたい自分</span>'+esc(v);
   const y=S.log[addDays(cur,-1)],pen=y&&y._pen;
-  $('penalert').hidden=!pen;if(pen)$('penalert').textContent='昨日は '+pen.miss+' 個のクエストが未達成でした。ハードモードのペナルティ '+pen.xp+' XP。今日で取り返そう。';
+  $('penalert').hidden=!pen;if(pen)$('penalert').textContent=(pen.short!=null?'昨日は目標XPまであと '+pen.short+' XP 届きませんでした。':'昨日は '+pen.miss+' 個のクエストが未達成でした。')+'ハードモードのペナルティ '+pen.xp+' XP。今日で取り返そう。';
   const ci=cardOfDay(),drawn=S.draw[cur]!=null,C=CARDS[ci];
   $('dcard').className='dcard'+(drawn?' open':'');$('dcard').style.setProperty('--c',CATS[C[0]][1]);
   $('dcard').innerHTML=drawn?`<span class="face">${CATS[C[0]][0][0]}</span><p><small>今日のカード・${CATS[C[0]][0]}</small>${esc(C[1])}</p>`
     :`<span class="face">?</span><p><small>今日のカード</small>タップしてカードを引く</p>`;
   const day=S.log[cur]||{},qs=todays(),done=qs.filter(q=>day[q.id]).length;
-  $('count').textContent=done+' / '+qs.length+' 達成';
+  $('count').textContent=done+' / '+qs.length+'・全部やらなくてOK';
   const mul=mulOf(streakPrev());
   $('mulbar').hidden=mul<=1;$('mulbar').innerHTML=`<b>連続ボーナス ×${mul}</b><span>${streakPrev()}日連続中。今日のXPがすべて${Math.round((mul-1)*100)}%増えます</span>`;
   const w=week(),slotNow=nowSlot();
@@ -1775,9 +1830,9 @@ function renderToday(){
   $('bountypanel').innerHTML=bt?`<div class="top"><span>「${esc(bt.name)}」を今週${bt.n}日達成</span><span class="big">${Math.min(bt.got,bt.n)}<small> / ${bt.n}日</small></span></div>
     <div class="pips">${Array.from({length:bt.n},(_,i)=>`<i class="${i<bt.got?'on':''}"></i>`).join('')}</div>
     <p class="note">${bt.day?'達成！報酬の +50 XP とカード1枚を受け取りました。':'報酬：+50 XP とカード1枚。'}</p>`:'<p class="note" style="margin:0">クエストを設定すると、週間チャレンジが始まります。</p>';
-  const got=!!day._all;
-  $('bonus').className='bonus'+(got?' got':'');
-  $('bonus').innerHTML=got?'<span>全クエスト達成！ボーナス獲得</span><b>+10 XP</b>':'<span>今日のクエストを全部クリアすると</span><b>+10 XP</b>';
+  {const gt=goalTier(cur),g=goalOf(cur),bx=baseXP(cur);
+  $('bonus').className='bonus'+(gt?' got':'');
+  $('bonus').innerHTML=`<div class="gtl"><span>今日の目標 <b style="font-size:15px">${bx} / ${g} XP</b></span>${GTIERS.map((T,i)=>`<em class="${gt>i?'on':''}">${gt>i?'✓':'・'} ${Math.round(g*T[0])} XPで${T[2]}</em>`).join('')}</div><b>+${GTIERS.slice(0,Math.max(gt,1)).reduce((a,T)=>a+T[3],0)} XP</b>`;}
   const b=bossInfo(),win=!!S.boss[b.w],hpLeft=Math.max(0,b.hp-b.dmg);
   $('bossweek').textContent='第'+(b.w+1)+'週・'+(win?'討伐済み':'あと'+(b.left+1)+'日');
   {const E=ensureEnc(),m=E&&FIELD.find(f=>f.id===E.m);
@@ -1786,9 +1841,10 @@ function renderToday(){
   $('month').textContent=(+mk.slice(5))+'月';$('km').textContent=km;
   $('kmfill').style.width=Math.min(100,km/GOAL*100)+'%';$('kmbar').setAttribute('aria-valuenow',km);
   {const done=qs.filter(q=>day[q.id]).length,tot=qs.length,xpT=Object.values(day).reduce((a,e)=>a+(e.xp>0?e.xp:0),0),sdn=sideToday().filter(q=>day[q.id]).length;
-   const pct=tot?done/tot:0,C=2*Math.PI*44;
-   $('prog').innerHTML=`<div class="pring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#141d33" stroke-width="9"/><circle cx="50" cy="50" r="44" fill="none" stroke="url(#pg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .6s"/><defs><linearGradient id="pg"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#f5c451"/></linearGradient></defs></svg><div><b>${done}</b><span>/ ${tot}</span></div></div>
-     <div class="pst"><div><span>${ico('bolt',15)} 今日のXP</span><b>+${xpT}</b></div><div><span>${ico('flame',15)} 連続</span><b>${streak()}日</b></div><div><span>${ico('target',15)} サイド</span><b>${sdn}/${sideToday().length}</b></div>
+   const g=goalOf(cur),bx=baseXP(cur),gt=goalTier(cur),pct=Math.min(1,bx/g),C=2*Math.PI*44,nxT=GTIERS[gt];
+   $('prog').innerHTML=`<div class="pring gl"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44" fill="none" stroke="#141d33" stroke-width="9"/><circle cx="50" cy="50" r="44" fill="none" stroke="url(#pg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct)}" transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .6s"/><defs><linearGradient id="pg"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#f5c451"/></linearGradient></defs></svg><div><b>${bx}</b><span>/ ${g} XP</span>${gt?`<span class="gt">${GTIERS[gt-1][1]}</span>`:''}</div></div>
+     <div class="pst"><div><span>${ico('target',15)} ${gt?nxT?nxT[2]+'まで':'限界突破！':'目標まで'}</span><b>${gt?nxT?'あと'+(Math.round(g*nxT[0])-bx):'MAX':'あと'+(g-bx)} XP</b></div><div><span>${ico('check',15)} クエスト</span><b>${done}/${tot}</b></div><div><span>${ico('flame',15)} 連続</span><b>${streak()}日</b></div><div><span>${ico('target',15)} サイド</span><b>${sdn}/${sideToday().length}</b></div>
+     <div class="gtiers">${GTIERS.map((T,i)=>`<i class="${gt>i?'on':''}">×${T[0]}</i>`).join('')}</div>
      <button class="linkbtn" data-goto="quests">クエスト一覧へ ${ico('arrow',14)}</button></div>`;
    const sl=nowSlot(),order=[sl,'day','am','pm'];let nx=null;
    for(const o of order){nx=qs.find(q=>!day[q.id]&&(SLOT[q.id]||'day')===o);if(nx)break}
@@ -1796,7 +1852,7 @@ function renderToday(){
    $('nextq').innerHTML=nx?`<div class="nxh">${ico('arrow',14)} 次のクエスト${nx.side?'（サイド）':''}</div>`+qcard(nx,day,false)
      :`<div class="allclear">${ico('check',22)}<div><b>今日のクエストはすべて完了！</b><span>おつかれさま。日誌で一日をふりかえりましょう。</span></div></div>`;
    $('qday').textContent=Math.max(1,dayNum());$('qweek').textContent=week()+1;
-   $('qsum').innerHTML=`<b>${done}/${tot}</b><span>メイン達成</span>`;
+   $('qsum').innerHTML=`<b>${bx}/${g}</b><span>目標XP</span>`;
   }
   $('kmnote').textContent=km>=GOAL?'今月の目標を達成しました！':'残り '+(GOAL-km)+' km。「3km走る」を達成すると、その日の月に3km加算されます。';
   renderHero();renderHome2();renderGhost();renderBadges();
@@ -1934,7 +1990,7 @@ function renderGrowth(){
   $('arows').innerHTML=AK.map(a=>{const b=S.profile?S.profile.scores[a]:30,n=areaNow(a);
     return `<div class="arow"><span style="color:${col(a)}">${AREAS[a]}</span><span class="t"><u style="width:${n}%;background:${col(a)}"></u><i style="width:${b}%;background:${col(a)}"></i></span><span class="v">${n}${n>b?'<small style="color:var(--mint);font-size:11px"> +'+(n-b)+'</small>':''}</span></div>`}).join('');
   const qn=Math.max(1,progCount());
-  let m='';for(let i=0;i<DAYS;i++){const d=addDays(S.start,i),c=entries(S.log[d]).length,r=c/qn,p=S.log[d]&&S.log[d]._pen;
+  let m='';for(let i=0;i<DAYS;i++){const d=addDays(S.start,i),c=entries(S.log[d]).length,r=c?baseXP(d)/goalOf(d):0,p=S.log[d]&&S.log[d]._pen;
     const cls=diffDays(cur,d)>0?'fut':p?'pen':c===0?'':r>=1?'l4':r>=.66?'l3':r>=.33?'l2':'l1';
     m+=`<span class="${cls}${d===cur?' now':''}" title="Day ${i+1}"></span>`}
   $('map').innerHTML=m;$('mapsub').textContent=Math.min(dayNum(),DAYS)+'日目';
@@ -1984,7 +2040,7 @@ function renderJournal(){
 
 /* ---------- 設定 ---------- */
 function renderSettings(){
-  $('hard').checked=hard();
+  $('hard').checked=hard();renderGoalSet();
   let h='';
   for(const a of AK){
     h+=`<div class="grp" style="--c:${col(a)}">${AREAS[a]}</div>`;
@@ -2002,7 +2058,7 @@ function renderSettings(){
 
 function render(){renderHead();renderSubnav();$('gear').setAttribute('aria-current',tab==='settings');
   ({today:renderToday,quests:()=>{renderToday();renderDiff();renderAct();renderSugg();renderTools()},growth:renderGrowth,skills:renderSkills,journal:renderJournal,settings:()=>{renderSettings();renderAIForm();renderVer()},
-    coach:renderCoach,meals:renderMeals,chara:()=>{renderChara();renderLook();renderFunChara()},battle:()=>{renderBattle();renderFunBattle()},dex:renderDex,trophy:renderTrophy,books:renderBooks,goals:renderGoals,rewards:renderRewards,analysis:renderAnalysis,report:renderReport})[tab]()}
+    coach:renderCoach,meals:renderMeals,chara:()=>{renderChara();renderLook();renderFunChara()},battle:()=>{renderBattle();renderFunBattle()},dex:renderDex,trophy:renderTrophy,books:renderBooks,goals:renderGoals,life:renderLife,rewards:renderRewards,analysis:renderAnalysis,report:renderReport})[tab]()}
 
 /* ---------- 演出 ---------- */
 function floatText(r,txt,big){const f=document.createElement('div');f.className='float'+(big?' big':'');f.textContent=txt;f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top-6)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
@@ -2021,11 +2077,11 @@ function complete(id,btn){
   const before=levelOf(totalXP()),r=btn.getBoundingClientRect(),hp0=bossInfo();
   const bm=bonusMul(q),mul=mulOf(streakPrev()),crit=Math.random()<(hasPerk('crit')?0.18:0.12)*evCrit(),cbn=comboHit(),cbm=comboMul(cbn),xp=Math.round(q.xp*mul*bm*cbm*(crit?2:1));
   day[id]={xp,base:q.xp,name:q.name,a:q.a,at:new Date().getHours(),s:q.s||AREASTAT[q.a],...(q.km?{km:q.km}:{}),...(q.side?{side:true,rar:q.rar}:{}),...(crit?{crit:true}:{}),...(cbn>1?{cb:cbn}:{}),...(mul>1?{mul}:{}),...(bm>1?{bm}:{})};
-  const hadBonus=!!day._all;syncBonus();afterChange();render();
+  const hadBonus=(day._goal&&day._goal.tier)||0;syncBonus();afterChange();render();
   const card=document.querySelector(`[data-id="${CSS.escape(id)}"]`);if(card)card.classList.add(crit?'critpop':'pop');
   floatText(r,(crit?'会心！ ':'')+(cbn>1?'COMBO×'+cbn+' ':'')+'+'+xp+' XP',crit||cbn>2);
   if(crit){const f=$('critflash');f.classList.remove('on');void f.offsetWidth;f.classList.add('on')}
-  if(!hadBonus&&day._all&&$('bonus').offsetParent)setTimeout(()=>{floatText($('bonus').getBoundingClientRect(),'BONUS +10 XP');$('bonus').classList.add('pop')},450);
+  if(day._goal&&day._goal.tier>hadBonus&&$('bonus').offsetParent)setTimeout(()=>{floatText($('bonus').getBoundingClientRect(),'BONUS +'+GTIERS[day._goal.tier-1][3]+' XP');$('bonus').classList.add('pop')},450);
   const bb=$('bossbox');if(bb&&!S.boss[hp0.w]){bb.classList.add('hit');const BB=bossInfo().B,wk=!!(BB.area&&q.a===BB.area);const rr=bb.getBoundingClientRect();if(rr.top>0&&rr.top<innerHeight)setTimeout(()=>floatText({left:rr.left+rr.width*.25,width:rr.width*.5,top:rr.top+20},'−'+Math.round(xp*(wk?2:1))+(wk?' 弱点!':''),wk),250)}
   $('hero').classList.remove('pop');void $('hero').offsetWidth;$('hero').classList.add('pop');
   const after=levelOf(totalXP());if(after>before)setTimeout(()=>levelUp(before,after),500);
@@ -2203,7 +2259,7 @@ $('skform').addEventListener('submit',e=>{
    拡張機能：ナビ / ランク / 演出 / AI / コーチ / 食事 / 音声日誌 / 読書 / 目標 / 報酬 / 分析 / レポート
    ===================================================================== */
 /* ---- ナビゲーション（下部5タブ＋サブメニュー） ---- */
-const GROUPS={log:[['skills','スキル','star'],['books','読書','learn'],['meals','食事','water'],['journal','日誌','mind'],['goals','長期目標','target'],['rewards','報酬','bolt']],
+const GROUPS={log:[['skills','スキル','star'],['books','読書','learn'],['meals','食事','water'],['journal','日誌','mind'],['life','ライフ','spark'],['goals','長期目標','target'],['rewards','報酬','bolt']],
   grow:[['chara','キャラクター','user'],['battle','バトル','bolt'],['dex','図鑑','spark'],['trophy','トロフィー','star'],['growth','ステータス','target'],['analysis','分析','cal'],['report','レポート','check']]};
 ICONS.star='<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z"/>';
 ICONS.mic='<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
@@ -2243,19 +2299,20 @@ function renderHome2(){
   const n=Math.max(1,dayNum()),day=S.log[cur]||{},qs=todays().filter(q=>!q.orphan);
   // 次のクエスト（最大3件）
   const sl=nowSlot(),rank=q=>({[sl]:0,day:1,am:2,pm:3})[SLOT[q.id]||'day']??4;
-  const und=qs.filter(q=>!day[q.id]).sort((a,b)=>rank(a)-rank(b)).slice(0,3);
+  const R=goalRoute();
+  const und=R.left&&R.qs.length?R.qs.slice(0,3):qs.filter(q=>!day[q.id]).sort((a,b)=>rank(a)-rank(b)).slice(0,3);
   const side=sideToday().filter(q=>!day[q.id]);
   const list=und.length?und:side.slice(0,2);
   morningCards();funHome();const IG=S.ign[cur];$('vowbox').innerHTML=IG&&IG.q?`<div class="vow${day[IG.q]?' done':''}"><small>${ico('bolt',12)} 今朝の誓い</small><b>${esc(IG.qn)}</b><span>${day[IG.q]?'達成！ +20 XP':'達成すると +20 XP'}</span></div>`:'';
-  $('nextq').innerHTML=list.length?`<div class="nxh">${ico('arrow',14)} 次にやるクエスト</div><div class="nxl">${list.map(q=>`<div class="nxi" data-id="${esc(q.id)}"><span class="ai" style="--c:${q.rar?RAR[q.rar].c:col(q.a)}">${ico(q.a,18)}</span><div><b>${esc(q.name)}</b><small>+${q.xp} XP${q.side?'・サイド':''}</small></div><button class="go" data-do="${esc(q.id)}">達成</button></div>`).join('')}</div>`
+  $('nextq').innerHTML=list.length?`<div class="nxh">${ico('arrow',14)} ${R.left?(R.ok?'目標まであと '+R.left+' XP・この'+R.qs.length+'つで届く':'目標まであと '+R.left+' XP・活動の申告や勉強でも稼げる'):'目標達成！ここからはボーナスタイム'}</div><div class="nxl">${list.map(q=>`<div class="nxi" data-id="${esc(q.id)}"><span class="ai" style="--c:${q.rar?RAR[q.rar].c:col(q.a)}">${ico(q.a,18)}</span><div><b>${esc(q.name)}</b><small>+${q.xp} XP${q.side?'・サイド':''}</small></div><button class="go" data-do="${esc(q.id)}">達成</button></div>`).join('')}</div>`
     :`<div class="allclear">${ico('check',22)}<div><b>今日のクエストはすべて完了！</b><span>おつかれさま。日誌で一日をふりかえりましょう。</span></div></div>`;
-  // 66日ストリップ
+  // 66日ストリップ（目標XP達成の日が「全達成」）
   const qn=Math.max(1,qs.length);let cells='',fullDays=0;
-  for(let i=0;i<DAYS;i++){const d=addDays(S.start,i),c=mainEntries(S.log[d]).length,r=c/qn,col=i<22?'#a78bfa':i<44?'#22d3ee':'#39ff9a';
+  for(let i=0;i<DAYS;i++){const d=addDays(S.start,i),c=entries(S.log[d]).length,r=d<=cur&&goalMet(d)?1:0,col=i<22?'#a78bfa':i<44?'#22d3ee':'#39ff9a';
     if(r>=1)fullDays++;cells+=`<i style="--c:${col}" class="${d>cur?'':r>=1?'f':c?'p':''}${d===cur?' now':''}"></i>`}
   $('p66').innerHTML=`<div class="s66h"><b>Day ${Math.min(n,DAYS)}<small> / 66</small></b><span style="font-size:13px;color:var(--ink2)">${n<=DAYS?CHAP[stage()]:'完走！'}</span></div>
-    <div class="strip66" role="img" aria-label="66日のうち${Math.min(n,DAYS)}日目。全達成した日は${fullDays}日">${cells}</div>
-    <div class="s66l"><span>全達成 ${fullDays}日</span><span>${n<DAYS?'残り '+(DAYS-n)+'日':'66日を走り切りました'}</span></div>`;
+    <div class="strip66" role="img" aria-label="66日のうち${Math.min(n,DAYS)}日目。目標XPを達成した日は${fullDays}日">${cells}</div>
+    <div class="s66l"><span>目標達成 ${fullDays}日${goalStreak()>1?'・いま'+goalStreak()+'日連続':''}</span><span>${n<DAYS?'残り '+(DAYS-n)+'日':'66日を走り切りました'}</span></div>`;
   $('qa1').innerHTML=ico('bolt',20);$('qa2').innerHTML=ico('cam',20);$('qa3').innerHTML=ico('mic',20);$('qa4').innerHTML=ico('learn',20);
   // 長期目標（期限の近いもの）
   const g=(S.goals||[]).filter(x=>!goalDone(x)).sort((a,b)=>(a.deadline||'9999')<(b.deadline||'9999')?-1:1)[0];
@@ -3366,8 +3423,9 @@ function drawIgnite(){
     h=`<div class="igs igs3"><div class="ignk">BOSS RAID</div>
       ${won?'':`<div class="igboss">${monsterSVG(b.B,{uid:'igb'})}</div><div class="igtaunt">「${esc(b.B.tn||'')}」</div>
       <div class="igwarn"><b>正午まで ${Math.floor(noon/60)}時間${noon%60}分</b>　1つ達成で先制攻撃 +15 XP／放置すると反撃でボスが回復</div>`}
+      <div class="igvowh">今日の目標：${dailyGoal()} XP（全部やらなくていい。届けば勝ち）</div>
       <div class="igvowh">今日の誓い（達成で +20 XP）</div><div class="vowl">${qs.length?qs.slice(0,5).map(q=>`<button type="button" data-vow="${esc(q.id)}" class="${igPick===q.id?'on':''}"><span>${esc(q.name)}</span><small>+${q.xp}</small></button>`).join(''):'<p class="note" style="margin:0">今日のクエストはすべて完了。最強だ。</p>'}</div>
-      ${canBet()||(S.bet&&S.bet[cur])?`<div class="igvowh">今日の自分に賭ける（全クエスト達成で倍）</div><div class="xbetb">${S.bet&&S.bet[cur]?`<b class="xbetok">${S.bet[cur].amt}コイン賭けた</b>`:[30,50,100].filter(a=>coinsNow()>=a).map(a=>`<button type="button" data-bet="${a}">${a}</button>`).join('')}</div>`:''}
+      ${canBet()||(S.bet&&S.bet[cur])?`<div class="igvowh">今日の自分に賭ける（目標XP達成で倍）</div><div class="xbetb">${S.bet&&S.bet[cur]?`<b class="xbetok">${S.bet[cur].amt}コイン賭けた</b>`:[30,50,100].filter(a=>coinsNow()>=a).map(a=>`<button type="button" data-bet="${a}">${a}</button>`).join('')}</div>`:''}
       <button class="igbtn" id="ig-go" type="button">IGNITE<small>今日を始める・起動ボーナス +${diff>=0?20:10} XP</small></button>
       <label class="igwt">目標の起床時刻 <input type="time" id="ig-wt" value="${S.wakeT}"></label></div>`;
   }
@@ -3430,7 +3488,7 @@ function drawBrief(){
     <div class="bsec"><h3>今日のサイドクエストを引こう</h3><div class="draw">${sq.map(q=>{const R=RAR[q.rar];return briefDrawn?`<div class="dc open" style="--c:${R.c}"><b>${q.rar}</b>${esc(q.name)}<small>${R.l}・+${q.xp} XP</small></div>`:'<div class="dc">?</div>'}).join('')}</div>
       ${briefDrawn?'':'<button class="btn main" id="b-draw" type="button">カードをめくる</button>'}</div>
     <div class="bsec"><h3>今日の冒険</h3><ul>
-      <li>メインクエスト ${qs.length}件（最大 +${sum} XP）・難易度はクエスト画面で「軽め／通常／挑戦」から選べます</li>
+      <li><b>今日の目標：${dailyGoal()} XP</b>（メインクエスト ${qs.length}件・最大 +${sum} XP。全部やらなくていい。目標の1.5倍・2倍でボーナス）</li><li>難易度はクエスト画面で「軽め／通常／挑戦」から選べます</li>
       ${(()=>{const y=S.ghost[addDays(cur,-1)];return y?`<li>昨日のゴースト対戦：${y.win?'勝利！ +10コイン':'先週の自分に届かず'}（${y.me} vs ${y.gh}）</li>`:''})()}
       ${mul>1?`<li>連続ボーナス ×${mul} 発動中（${streakPrev()}日連続）</li>`:'<li>3日続けると連続ボーナスが発動します</li>'}
       ${bt?`<li>週間チャレンジ「${esc(bt.name)}」 ${Math.min(bt.got,bt.n)}/${bt.n}日</li>`:''}
@@ -3729,8 +3787,9 @@ $('onbin').addEventListener('contextmenu',e=>{if(e.target.closest('#o-hold'))e.p
 
 
 /* ---- バージョン管理：更新しても記録はそのまま。初回起動時に更新内容をお知らせ ---- */
-const APP_VERSION='10.0';
+const APP_VERSION='11.0';
 const CHANGELOG=[
+ ['11.0','1日の目標を「経験値の数」に：クエストを全部やらなくても、XPの合計が目標に届けば達成（設定で調整・おまかせ自動）。1.5倍でオーバードライブ、2倍で限界突破のボーナス。目標までの最短ルート表示、ライフクエスト（人生でやりたいことリスト）、夜の「今日のいいこと3つ」'],
  ['10.0','朝に「PROOF OF LIFE（証）」：自分との約束を守った回数・昨日のあなた・積み上げた実績・目標・なりたい自分。長押しで宣言、夜に明日の自分へバトンを託す、自己ベスト更新（NEW RECORD）'],
  ['9.9','相棒モンスター（卵から育成・3段階進化）、必殺技ゲージとカットイン、今日の自分に賭ける、コンボ、1日のリザルト（S〜D評価）、グレイヴェル復興マップ、ダンジョン探索、ボスの装備ドロップ、日替わりランダムイベント'],
  ['9.8','朝の起動を一新：毎朝の宝箱ガチャ（レア称号つき）、あなたが主人公の物語（毎朝1話・クエスト達成で後編解放）、ボス襲来（正午までの先制攻撃）、2分スタートダッシュ'],
@@ -3772,11 +3831,11 @@ function useSpecial(){const b=bossInfo(),P=spState();if(P.avail<1||S.boss[b.w])r
   document.body.appendChild(o);setTimeout(()=>o.classList.add('hit'),900);setTimeout(()=>o.remove(),2600);
   afterChange();save();setTimeout(render,2600)}
 /* -- 賭け -- */
-const allDone=d=>{const qs=(d===cur?todays():todaysOf(d)).filter(q=>!q.orphan);return qs.length>0&&qs.every(q=>(S.log[d]||{})[q.id])};
+const allDone=d=>goalMet(d);
 const betRes=d=>{const B=S.bet&&S.bet[d];if(!B)return null;return allDone(d)?'win':d<cur?'lose':'pending'};
 const betNet=()=>Object.keys(S.bet||{}).reduce((a,d)=>{const r=betRes(d),m=S.bet[d].amt;return a+(r==='win'?m:-m)},0);
 const canBet=()=>!(S.bet&&S.bet[cur])&&mainEntries(S.log[cur]||{}).length===0&&new Date().getHours()<12&&coinsNow()>=30;
-function placeBet(amt){if(!canBet()||coinsNow()<amt)return;S.bet=S.bet||{};S.bet[cur]={amt};save();toast(amt+'コインを今日の自分に賭けた。全クエスト達成で倍になって戻る')}
+function placeBet(amt){if(!canBet()||coinsNow()<amt)return;S.bet=S.bet||{};S.bet[cur]={amt};save();toast(amt+'コインを今日の自分に賭けた。目標XP達成で倍になって戻る')}
 function syncBet(){const B=S.bet&&S.bet[cur];if(B&&betRes(cur)==='win'&&!B.told){B.told=true;setTimeout(()=>achPop('賭けに勝った！','+'+B.amt*2+' コイン（賭け金 '+B.amt+' ×2）','BET WIN'),700)}}
 /* -- 相棒 -- */
 const PETS={dragon:['竜','ドラコ','#fb923c'],owl:['梟','ミネル','#a78bfa'],fox:['霊狐','コン','#f472b6'],wolf:['蒼狼','ソラ','#22d3ee']};
@@ -3847,17 +3906,17 @@ function gearHTML(){const inv=inventory(),E=S.eq||{};
   return `<div class="xgslots">${['weapon','armor','acc'].map(sl=>{const g=inv.find(x=>x[0]===E[sl]);return `<div class="xgs"><small>${GSLOT[sl]}</small>${g?`<b style="color:${RCOL[g[5]]}">${esc(g[1])}</b><span>${g[3]?AREAS[g[3]]:'全て'}のXP +${Math.round(g[4]*100)}%</span>`:'<b class="emp">なし</b>'}</div>`}).join('')}</div>
    ${inv.length?`<div class="xginv">${inv.map(g=>`<button type="button" class="xgi${E[g[2]]===g[0]?' on':''}" data-eq="${g[0]}"><i style="background:${RCOL[g[5]]}">${g[5]}</i><b>${esc(g[1])}</b><span>${GSLOT[g[2]]}・${g[3]?AREAS[g[3]]:'全て'} +${Math.round(g[4]*100)}%</span></button>`).join('')}</div>`:'<p class="note" style="margin:8px 0 0">ボスを倒すと装備を落とす。4週に一度の古竜はレア装備を持っている。</p>'}`}
 /* -- 1日のリザルト -- */
-function dayGrade(d){const qs=(d===cur?todays():todaysOf(d)).filter(q=>!q.orphan),dn=qs.filter(q=>(S.log[d]||{})[q.id]).length,r=qs.length?dn/qs.length:0;
-  return{g:r>=1&&S.ign&&S.ign[d]?'S':r>=1?'A':r>=.6?'B':r>0?'C':'D',dn,tot:qs.length}}
+function dayGrade(d){const qs=(d===cur?todays():todaysOf(d)).filter(q=>!q.orphan),dn=qs.filter(q=>(S.log[d]||{})[q.id]).length,x=baseXP(d),g=goalOf(d),r=x/g;
+  return{g:r>=1.5||(r>=1&&S.ign&&S.ign[d])?'S':r>=1?'A':r>=.6?'B':r>0?'C':'D',dn,tot:qs.length,x,goal:g}}
 function showResult(){const G=dayGrade(cur),day=S.log[cur]||{},mvp=entries(day).sort((a,b)=>b[1].xp-a[1].xp)[0],br=betRes(cur),b=bossInfo();
   const bd=b.log.filter(x=>x.d===cur&&x.x).reduce((a,x)=>a+x.x,0)+((S.sp&&S.sp.log||[]).filter(x=>x.d===cur).reduce((a,x)=>a+x.dmg,0));
   const col={S:'#f5c451',A:'#f97316',B:'#22d3ee',C:'#a8a29e',D:'#57534e'}[G.g];S.resShown=S.resShown||{};S.resShown[cur]=true;save();
   let o=$('resov');if(!o){o=document.createElement('div');o.id='resov';o.className='dash';document.body.appendChild(o)}
   o.innerHTML=`<div class="dk">DAY ${Math.max(1,dayNum())} RESULT</div><div class="xrgrade" style="--rc:${col}">${G.g}</div>
-   <div class="xrgrid"><div><small>獲得XP</small><b>+${dayXP(cur)}</b></div><div><small>クエスト</small><b>${G.dn}/${G.tot}</b></div><div><small>最大コンボ</small><b>×${(S.comboMax||{})[cur]||0}</b></div><div><small>ボスへのダメージ</small><b>${bd}</b></div></div>
+   <div class="xrgrid"><div><small>獲得XP</small><b>+${dayXP(cur)}</b></div><div><small>目標XP</small><b>${G.x}/${G.goal}</b></div><div><small>最大コンボ</small><b>×${(S.comboMax||{})[cur]||0}</b></div><div><small>ボスへのダメージ</small><b>${bd}</b></div></div>
    <div class="xprl">${PRDEF.map(([k,n,,u])=>`<span class="${S.pr&&S.pr[k]&&S.pr[k].d===cur?'new':''}">${n} <b>${prFmt(k,S.pr&&S.pr[k]?S.pr[k].v:0)}${S.pr&&S.pr[k]&&S.pr[k].v?(u||''):''}</b>${S.pr&&S.pr[k]&&S.pr[k].d===cur?' NEW':''}</span>`).join('')}</div>
-   ${mvp?`<p class="xrmvp">MVP：${esc(mvp[1].name)}（+${mvp[1].xp} XP）</p>`:''}${br?`<p class="xrbet">${br==='win'?'賭け：勝利 +'+S.bet[cur].amt*2+'コイン':br==='lose'?'賭け：敗北':'賭け：まだ勝負中（全クエストで勝利）'}</p>`:''}
-   <p>${{S:'完璧な一日。物語の主人公そのものだ。',A:'全クエスト達成。明日は朝の起動からSを狙え。',B:'いい戦いだった。あと少しで全制覇。',C:'一歩でも進んだ。それが明日の土台になる。',D:'今日はここから。寝る前の1クエストでも流れは変わる。'}[G.g]}</p>
+   ${mvp?`<p class="xrmvp">MVP：${esc(mvp[1].name)}（+${mvp[1].xp} XP）</p>`:''}${br?`<p class="xrbet">${br==='win'?'賭け：勝利 +'+S.bet[cur].amt*2+'コイン':br==='lose'?'賭け：敗北':'賭け：まだ勝負中（目標XPで勝利）'}</p>`:''}
+   <p>${{S:'完璧な一日。物語の主人公そのものだ。',A:'目標達成。1.5倍のオーバードライブか、朝の起動でSに届く。',B:'いい戦いだった。目標まであと少し。',C:'一歩でも進んだ。それが明日の土台になる。',D:'今日はここから。寝る前の1クエストでも流れは変わる。'}[G.g]}</p>
    ${batonHTML('r')}<button class="dlater" id="res-x" type="button">閉じる</button>`;o.hidden=false;document.body.style.overflow='hidden';
   $('res-x').onclick=()=>{o.hidden=true;document.body.style.overflow=''}}
 function autoResult(){if(PLAIN()||!S.profile)return;if(new Date().getHours()>=20&&!(S.resShown||{})[cur]&&dayXP(cur)>0)setTimeout(showResult,1200)}
@@ -3865,16 +3924,18 @@ function autoResult(){if(PLAIN()||!S.profile)return;if(new Date().getHours()>=20
 function funHome(){const el=$('funhome');if(!el)return;const e=eventOf(cur),P=spState(),b=bossInfo(),B=S.bet&&S.bet[cur],br=betRes(cur);let h='';
   if(e)h+=`<div class="xfcard ev" style="--ec:${e.c}"><small>TODAY'S EVENT</small><b>${e.n}</b><span>${e.d}</span></div>`;
   h+=`<div class="xfcard"><small>SPECIAL MOVE</small><div class="xspg">${[0,1,2,3,4].map(i=>`<i class="${i<P.g?'on':''}"></i>`).join('')}</div>${P.avail>0&&!S.boss[b.w]?`<button type="button" class="xspbtn" id="spgo">必殺技「${SPN[tierOf(levelOf(totalXP()))]}」を放つ</button>`:`<span>${S.boss[b.w]?'今週のボスは討伐済み（ゲージは持ち越し）':'あと'+(5-P.g)+'クエストで必殺技'}</span>`}</div>`;
-  if(B)h+=`<div class="xfcard bet ${br}"><small>BET</small><b>${B.amt}コイン賭け中</b><span>${br==='win'?'勝利！ +'+B.amt*2+'コイン':'全クエスト達成で '+B.amt*2+'コイン'}</span></div>`;
-  else if(canBet())h+=`<div class="xfcard bet"><small>BET</small><b>今日の自分に賭ける</b><span>全クエスト達成で倍。失敗で没収（正午まで・最初の達成前のみ）</span><div class="xbetb">${[30,50,100].filter(a=>coinsNow()>=a).map(a=>`<button type="button" data-bet="${a}">${a}</button>`).join('')}</div></div>`;
+  if(B)h+=`<div class="xfcard bet ${br}"><small>BET</small><b>${B.amt}コイン賭け中</b><span>${br==='win'?'勝利！ +'+B.amt*2+'コイン':'目標XP達成で '+B.amt*2+'コイン'}</span></div>`;
+  else if(canBet())h+=`<div class="xfcard bet"><small>BET</small><b>今日の自分に賭ける</b><span>目標XP達成で倍。失敗で没収（正午まで・最初の達成前のみ）</span><div class="xbetb">${[30,50,100].filter(a=>coinsNow()>=a).map(a=>`<button type="button" data-bet="${a}">${a}</button>`).join('')}</div></div>`;
   const C=S.combo&&S.combo.d===cur&&Date.now()-S.combo.t<15*60e3&&S.combo.n>=1?S.combo:null;
   if(C)h+=`<div class="xfcard combo"><small>COMBO</small><b>×${C.n}</b><span>15分以内に次を達成で ×${C.n+1}（XP +${Math.round((comboMul(C.n+1)-1)*100)}%）</span></div>`;
   h+=`<button type="button" class="xfcard pc" id="pethome">${petCard(false)}</button>`;
+  h+=lqHomeCard();
+  if(new Date().getHours()>=18)h+=goodCard();
   if(new Date().getHours()>=18)h+=`<div class="xfcard">${batonHTML()}</div>`;
   if(new Date().getHours()>=18||allDone(cur))h+=`<button type="button" class="xfcard res" id="resbtn"><small>RESULT</small><b>今日のリザルトを見る</b><span>評価 ${dayGrade(cur).g}</span></button>`;
   el.innerHTML=h;
   const sp=$('spgo');if(sp)sp.onclick=useSpecial;el.querySelectorAll('[data-bet]').forEach(x=>x.onclick=()=>{placeBet(+x.dataset.bet);render()});
-  const rb=$('resbtn');if(rb)rb.onclick=showResult;const ph=$('pethome');if(ph)ph.onclick=()=>{lastSub.grow='chara';goTab('grow')}}
+  const rb=$('resbtn');if(rb)rb.onclick=showResult;const gs=$('gtsave');if(gs)gs.onclick=saveGood;const lh=$('lqhome');if(lh)lh.onclick=()=>goTab('life');const ph=$('pethome');if(ph)ph.onclick=()=>{lastSub.grow='chara';goTab('grow')}}
 function renderFunChara(){const p=$('petbox');if(p){p.innerHTML=petCard(true);const n=$('petname');if(n)n.onchange=()=>{S.pet.name=n.value.trim()||PETS[S.pet.sp][1];save();setTimeout(renderFunChara,0)};const pv=$('petv');if(pv)pv.onclick=()=>{const s=$('petsay');if(s){s.textContent='「'+PETLINES[Math.floor(Math.random()*PETLINES.length)]+'」'};pv.classList.remove('xhop');void pv.offsetWidth;pv.classList.add('xhop')}}
   const g=$('gearbox');if(g){g.innerHTML=gearHTML();g.querySelectorAll('[data-eq]').forEach(x=>x.onclick=()=>{const it=GEAR.find(z=>z[0]===x.dataset.eq);S.eq=S.eq||{};S.eq[it[2]]=S.eq[it[2]]===it[0]?null:it[0];save();renderFunChara()})}
   const t=$('townbox');if(t)t.innerHTML=townHTML()}
@@ -3911,10 +3972,10 @@ function goalFocus(){const gs=(S.goals||[]).filter(g=>!g.done&&!(g.ms&&g.ms.leng
   const left=g.deadline?Math.ceil((new Date(g.deadline)-new Date(cur))/864e5):null;return{g,dn,tot:ms.length,nx,left}}
 /* -- 証シーン -- */
 function proofScene(nextBtn){const y=addDays(cur,-1),yd=S.log[y],yx=yd?dayXP(y):0,yg=yd?dayGrade(y):null,bt=S.baton&&S.baton[cur],G=goalFocus(),D=S.decl&&S.decl[cur];
-  const facts=[['活動した日',activeDays()+'日'],['最長連続',bestStreak()+'日'],['倒したボス',bossesDown()+'体'],['資格の合格',certCount()+'個'],['読み切った本',booksDone()+'冊'],['レベル','Lv.'+levelOf(totalXP())]];
+  const facts=[['活動した日',activeDays()+'日'],['最長連続',bestStreak()+'日'],['倒したボス',bossesDown()+'体'],['資格の合格',certCount()+'個'],['読み切った本',booksDone()+'冊'],['レベル','Lv.'+levelOf(totalXP())],['叶えた冒険',(S.life||[]).filter(x=>x.done).length+'個'],['目標達成の日',Object.keys(S.log).filter(d=>d<=cur&&goalMet(d)).length+'日']];
   return `<div class="igs igs-p"><div class="ignk">PROOF OF LIFE</div>
    <div class="xproof"><small>あなたが自分との約束を守った回数</small><b class="xcount" data-to="${promiseCount()}">${promiseCount()}</b><span>${promiseCount()?'この数字は、誰にも奪えない。今日もまた増やせる。':'今日、最初の1回を刻もう。'}</span></div>
-   ${yd?`<div class="xyest"><small>昨日のあなた</small><b>${yg?yg.dn+'/'+yg.tot+' クエスト・+'+yx+' XP・評価 '+yg.g:'+'+yx+' XP'}</b></div>`:`<div class="xyest"><small>昨日のあなた</small><b>休んだ日もあった。それでも今日、ここに戻ってきた。</b></div>`}
+   ${yd?`<div class="xyest"><small>昨日のあなた</small><b>${yg?'+'+yx+' XP（目標 '+yg.goal+'）・評価 '+yg.g:'+'+yx+' XP'}</b>${goodHTML(y)}</div>`:`<div class="xyest"><small>昨日のあなた</small><b>休んだ日もあった。それでも今日、ここに戻ってきた。</b></div>`}
    ${bt?`<div class="xbaton"><small>昨日のあなたから託された一手</small><b>「${esc(bt)}」</b><span>まずはこれから。昨日の自分を裏切らない。</span></div>`:''}
    <div class="xfacts">${facts.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>
    ${G?`<div class="xgoal"><small>いま向かっている目標${G.left!=null?`・あと${G.left}日`:''}</small><b>${esc(G.g.title)}</b>${G.g.why?`<span>なぜ：${esc(G.g.why)}</span>`:''}${G.tot?`<div class="xgbar"><i style="width:${G.dn/G.tot*100}%"></i></div><span>${G.dn}/${G.tot}${G.nx?' ・ 次の一歩：'+esc(G.nx.t):''}</span>`:''}</div>`:''}
@@ -3969,6 +4030,61 @@ function versionNotice(){
   const first=!S.appVer;S.appVer=APP_VERSION;save();
   if(!first&&S.profile){const t=(CHANGELOG.find(c=>c[0]===APP_VERSION)||[,''])[1];setTimeout(()=>achPop('アップデート v'+APP_VERSION,t,'UPDATE'),1200)}
 }
+
+
+/* ==== v11.0 設定：1日の目標XP ==== */
+function renderGoalSet(){const el=$('goalset');if(!el)return;const g=dailyGoal(),auto=!(S.goalXP>0),sum=questSum();
+  el.innerHTML=`<div class="xgset"><button type="button" data-gs="-10" aria-label="10減らす">−</button><div><b>${g}</b><small>XP / 日</small></div><button type="button" data-gs="10" aria-label="10増やす">＋</button></div>
+   <div class="xgpre">${[['軽め',.35],['ふつう',.55],['がっつり',.8]].map(([l,r])=>{const v=Math.max(30,Math.round(sum*r/10)*10);return `<button type="button" data-gv="${v}" aria-pressed="${!auto&&g===v}">${l} ${v}</button>`}).join('')}</div>
+   <label class="sw" style="margin-top:10px"><span>おまかせ（自動）<br><small style="color:var(--mute)">メインクエスト全部（${sum} XP）の約55%に自動で合わせます</small></span><input type="checkbox" id="gsauto" ${auto?'checked':''}></label>
+   <p class="note">クエストを全部やらなくてOK。メイン・サイド・活動の申告・勉強・読書など、どこで稼いだXPも目標にカウントされます。目標の1.5倍で「オーバードライブ」、2倍で「限界突破」のボーナス。</p>`}
+$('goalset').addEventListener('click',e=>{const b=e.target.closest('[data-gs],[data-gv]');if(!b)return;
+  S.goalXP=b.dataset.gv?+b.dataset.gv:Math.max(10,Math.min(2000,dailyGoal()+(+b.dataset.gs)));syncBonus();save();render()});
+$('goalset').addEventListener('change',e=>{if(e.target.id!=='gsauto')return;S.goalXP=e.target.checked?0:dailyGoal();syncBonus();save();render()});
+
+/* ==== v11.0 ライフクエスト：人生でやりたいことを、レベルアップの対象に ==== */
+const LQCAT={exp:['体験','spark','#f472b6'],place:['場所','sun','#22d3ee'],chal:['挑戦','target','#f97316'],ppl:['人','user','#39ff9a'],make:['学ぶ・つくる','learn','#a78bfa']};
+const LQSIZE={s:['小さな冒険',30],m:['冒険',80],l:['大冒険',200]};
+const LQSUG=[['行ったことのない街を1日歩く','place','s'],['日の出を見に行く','exp','s'],['知らない店に一人で入る','chal','s'],['新しい料理を1品つくる','make','s'],['しばらく会っていない友人に連絡する','ppl','s'],
+ ['一人旅に出る','place','m'],['資格試験に申し込む','chal','m'],['家族を食事に招待する','ppl','m'],['楽器で1曲弾けるようになる','make','m'],['富士山に登る','chal','l'],['海外旅行に行く','place','l'],['フルマラソンを完走する','chal','l']];
+const lqList=()=>(S.life=S.life||[]);
+function lqPick(){const u=lqList().filter(x=>!x.done);if(!u.length)return null;return u[hashStr('lq'+cur.slice(0,7))%u.length]}
+function lqHomeCard(){if(!S.profile)return '';const p=lqPick(),n=lqList().filter(x=>x.done).length;
+  return `<button type="button" class="xfcard lq" id="lqhome"><small>LIFE QUEST・今月の冒険</small>${p?`<b>${esc(p.t)}</b><span>${LQSIZE[p.size][0]}・叶えると +${LQSIZE[p.size][1]} XP${n?'　叶えた冒険 '+n+'個':''}</span>`:`<b>人生でやりたいことを書き出そう</b><span>行きたい場所・挑戦したいこと。叶えるたびに大きなXP</span>`}</button>`}
+function lqCard(x){const C=LQCAT[x.cat]||LQCAT.exp,Z=LQSIZE[x.size]||LQSIZE.s;
+  return `<div class="lqc" style="--c:${C[2]}"><span class="lqi">${ico(C[1],20)}</span><div><b>${esc(x.t)}</b><small>${C[0]}・${Z[0]}・+${Z[1]} XP</small></div><button class="go" type="button" data-lqdo="${x.id}">叶えた</button><button class="x" type="button" data-lqdel="${x.id}">削除</button></div>`}
+function renderLife(){const L=lqList(),open=L.filter(x=>!x.done),done=L.filter(x=>x.done).sort((a,b)=>a.done<b.done?1:-1),xp=done.reduce((a,x)=>a+(LQSIZE[x.size]||LQSIZE.s)[1],0);
+  $('lqtop').innerHTML=`<div class="lqtop"><div><small>叶えた</small><b>${done.length}</b></div><div><small>挑戦中</small><b>${open.length}</b></div><div><small>獲得XP</small><b>${xp}</b></div></div>
+   <p class="note">毎日の習慣は「土台」。ライフクエストは、その土台の上でやりたかったことを叶える場所です。小さな冒険でもOK。叶えた瞬間が、生きている実感になります。</p>`;
+  $('lqlist').innerHTML=open.length?open.map(lqCard).join(''):'<div class="panel" style="color:var(--mute);font-size:14px">まだありません。下から追加するか、候補をタップしてください。</div>';
+  const has=new Set(L.map(x=>x.t));
+  $('lqform').innerHTML=`<label class="l" for="lqt" style="margin-top:0">やりたいこと</label><input id="lqt" maxlength="40" placeholder="例：沖縄の海でシュノーケリング" autocomplete="off">
+   <div class="f2"><div><label class="l" for="lqcat">種類</label><select id="lqcat">${Object.entries(LQCAT).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></div>
+   <div><label class="l" for="lqsz">大きさ</label><select id="lqsz">${Object.entries(LQSIZE).map(([k,v])=>`<option value="${k}">${v[0]}（+${v[1]}）</option>`).join('')}</select></div></div>
+   <button class="btn" type="button" id="lqadd">＋ ライフクエストに追加</button>
+   <div class="lqsug">${LQSUG.filter(s=>!has.has(s[0])).map((s,i)=>`<button type="button" data-lqs="${LQSUG.indexOf(s)}">＋ ${esc(s[0])}</button>`).join('')}</div>`;
+  $('lqdone').innerHTML=done.length?done.map(x=>`<div class="lqd"><b>${ico('check',14)} ${esc(x.t)}</b><small>${x.done.replace(/-/g,'/')}・+${(LQSIZE[x.size]||LQSIZE.s)[1]} XP</small>${x.memo?`<p>「${esc(x.memo)}」</p>`:`<p><input data-lqmemo="${x.id}" maxlength="60" placeholder="どうだった？ひとこと残す" style="width:100%;padding:8px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink)"></p>`}</div>`).join(''):'<p class="note" style="margin:0">叶えた冒険がここに並びます。これがあなたの人生の証になります。</p>'}
+function lqAdd(t,cat,size){t=(t||'').trim();if(!t)return;lqList().push({id:'lq'+Date.now().toString(36),t,cat,size,done:null});save();renderLife();toast('ライフクエストに追加しました')}
+function lqDo(id){const x=lqList().find(z=>z.id===id);if(!x||x.done)return;const Z=LQSIZE[x.size]||LQSIZE.s,before=levelOf(totalXP());
+  x.done=cur;const day=S.log[cur]||(S.log[cur]={});day['lq_'+x.id]={xp:Z[1],name:'ライフクエスト：'+x.t,extra:true,a:'mind'};
+  afterChange();save();renderLife();
+  fxSoon(()=>showFx('LIFE QUEST CLEAR','+'+Z[1]+' XP',x.t,'この経験は、一生あなたのもの',true));
+  const a=levelOf(totalXP());if(a>before)setTimeout(()=>levelUp(before,a),2500)}
+$('v-life').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='lqadd'){lqAdd($('lqt').value,$('lqcat').value,$('lqsz').value);return}
+  if(b.dataset.lqs!=null){const s=LQSUG[+b.dataset.lqs];lqAdd(s[0],s[1],s[2]);return}
+  if(b.dataset.lqdo){if(!b.dataset.arm){b.dataset.arm=1;b.textContent='本当に？';return}lqDo(b.dataset.lqdo);return}
+  if(b.dataset.lqdel){if(!b.dataset.arm){b.dataset.arm=1;b.textContent='もう一度で削除';return}S.life=lqList().filter(x=>x.id!==b.dataset.lqdel);save();renderLife()}});
+$('v-life').addEventListener('change',e=>{const i=e.target.closest('[data-lqmemo]');if(!i)return;const x=lqList().find(z=>z.id===i.dataset.lqmemo);if(x&&i.value.trim()){x.memo=i.value.trim();save();renderLife()}});
+
+/* ==== v11.0 夜の「今日のいいこと3つ」→ 翌朝の PROOF OF LIFE に表示 ==== */
+function goodCard(){const v=(S.good&&S.good[cur])||[];
+  return `<div class="xfcard gtd"><small style="color:#39ff9a">THREE GOOD THINGS</small><b>今日のいいこと3つ</b><span>${v.length?'記録しました。明日の朝、もう一度見られます。':'小さなことでOK。書くと +5 XP'}</span>
+   <div class="gtin">${[0,1,2].map(i=>`<input id="gt${i}" maxlength="40" placeholder="${['例：朝ちゃんと起きられた','例：昼のラーメンがうまかった','例：同僚にありがとうと言われた'][i]}" value="${esc(v[i]||'')}">`).join('')}</div><button type="button" class="xspbtn" id="gtsave" style="animation:none;margin-top:8px">${v.length?'書き直す':'記録する'}</button></div>`}
+function saveGood(){const v=[0,1,2].map(i=>($('gt'+i)||{}).value||'').map(t=>t.trim()).filter(Boolean);if(!v.length){toast('ひとつでも書いてみよう');return}
+  S.good=S.good||{};const first=!S.good[cur];S.good[cur]=v;if(first){const day=S.log[cur]||(S.log[cur]={});day._gd={xp:5,name:'今日のいいこと'};afterChange()}save();render();toast(first?'今日のいいことを記録（+5 XP）':'書き直しました')}
+window.__hq11={dailyGoal:()=>dailyGoal(),baseXP:d=>baseXP(d),tier:d=>goalTier(d),route:()=>goalRoute(),grade:d=>dayGrade(d),proof:()=>proofScene(()=>''),go:t=>goTab(t),result:()=>showResult(),S:()=>S,cur:()=>cur,goodCard:()=>goodCard(),saveGood:()=>saveGood()};
+function goodHTML(d){const v=S.good&&S.good[d];return v&&v.length?`<div class="xgood"><small>昨日のいいこと</small><ul>${v.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
 
 applyTheme();useShields();applyPenalties();evalGhost();afterChange();curveNotice();render();versionNotice();autoResult();setTimeout(()=>autoUpdate(true),1500);
 if(!S.profile)startOnb(false);else showBrief();
