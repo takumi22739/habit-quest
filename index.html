@@ -1081,6 +1081,22 @@ input:focus,select:focus,textarea:focus{border-color:#6d5cf0}
 .mgesc.hold{color:#fb7185;animation:mghold 5s linear}@keyframes mghold{from{letter-spacing:0}to{letter-spacing:.12em}}
 .muth{width:34px;height:34px;border-radius:6px;object-fit:cover;flex:none;display:grid;place-items:center;font-style:normal;background:#fa2d4833;color:#fb7185}
 .mvl span small{color:var(--mute)}
+
+/* v12.4 曲の検索・選択 */
+.musrch{display:flex;gap:8px;margin-top:4px}.musrch input{flex:1;min-width:0;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:16px}
+.musrch button{padding:0 16px;border-radius:12px;border:0;background:linear-gradient(90deg,#fa2d48,#fb7185);color:#fff;font-weight:700}
+.muchips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}.muchips::-webkit-scrollbar{display:none}
+.muchips button{flex:none;padding:6px 11px;border-radius:99px;border:1px solid #fb718555;background:none;color:#fda4af;font-size:12px}
+#mures .mvl button{border:1px solid var(--line);border-radius:99px;padding:6px 10px;color:var(--ink2);white-space:nowrap}
+#mures .muadd1{border-color:#fb7185;color:#fb7185}#mures .muadd1.done{border-color:var(--line);color:var(--mute)}
+.mvl span small{display:block}
+.muh{font-size:14px;margin:14px 0 2px;color:var(--ink2)}
+.mulink{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}.mulink summary{font-size:13px;color:var(--mute);cursor:pointer}
+.mgbtns{display:flex;gap:8px;justify-content:center}
+.mgpick{margin-top:12px;width:100%;max-width:360px;max-height:34vh;overflow-y:auto;display:grid;gap:6px;text-align:left}
+.mgpick button{display:flex;gap:10px;align-items:center;padding:7px;border-radius:12px;border:1px solid #ffffff22;background:#00000066;color:#fff;font-size:14px;text-align:left}
+.mgpick button.on{border-color:#fb7185}.mgpick img,.mgpick i{width:38px;height:38px;border-radius:6px;object-fit:cover;flex:none;display:grid;place-items:center;font-style:normal;background:#fa2d4844}
+.mgpick small{display:block;color:#ffffff88;font-size:11.5px}
 </style>
 </head>
 <body>
@@ -3853,8 +3869,9 @@ $('onbin').addEventListener('contextmenu',e=>{if(e.target.closest('#o-hold'))e.p
 
 
 /* ---- バージョン管理：更新しても記録はそのまま。初回起動時に更新内容をお知らせ ---- */
-const APP_VERSION='12.3';
+const APP_VERSION='12.4';
 const CHANGELOG=[
+ ['12.4','曲の選択をかんたんに：曲名・アーティストで検索してタップで追加（試聴つき）、おすすめワード、コピーしたリンクをワンタップで追加。ロック画面で「曲を選ぶ」から今日の1曲を自分で選べる'],
  ['12.3','朝のやる気動画：登録した動画があるときは、その中からだけランダムに再生（前日と同じ動画は避ける）'],
  ['12.2','ミュージック・ゲート：その日に初めてアプリを開くと、まず今日の1曲。Apple Musicで再生し、曲が終わるまでジャケット画面で固定（最後まで聴くと +5 XP）。設定でON/OFF'],
  ['12.1','毎日の音楽：Apple Musicの曲・プレイリストを登録すると毎日ランダムで1曲（+5 XP・連続記録）。聴くまでホームの一番上に表示。朝のやる気動画に「写真から動画を追加」：iPhoneの写真の動画をアプリ内で再生'],
@@ -4293,11 +4310,13 @@ function muGate(force){if(!force&&!muGateNeeded())return;
       ${started?`<div class="mgtime" id="mgtime">--:--</div><p class="mgn">スマホを置いて、この1曲に集中しよう。<br>終わると +5 XP、アプリが開きます。</p>
         <button type="button" class="mgsub" id="mgre">♪ 音楽が流れていなければ、もう一度開く</button>`
        :`<button type="button" class="mgplay" id="mgplay">▶ 再生してスタート</button><p class="mgn">曲が終わるまでアプリは使えません（約${Math.round(dur/60000)}分）</p>
-        ${muList().length>1?'<button type="button" class="mgsub" id="mgroll">別の曲にする</button>':''}`}
+        ${muList().length>1?'<div class="mgbtns"><button type="button" class="mgsub" id="mgroll">🎲 別の曲</button><button type="button" class="mgsub" id="mgpick">♪ 曲を選ぶ</button></div><div class="mgpick" id="mgplist" hidden></div>':''}`}
       <button type="button" class="mgesc" id="mgesc">緊急解除（5秒長押し・XPなし）</button></div>`;
     const pl=$('mgplay');if(pl)pl.onclick=()=>{L.until=Date.now()+dur;S.mu=S.mu||{};S.mu[cur]={t:ttl,u:song.u,done:false};save();muOpen(song.u);draw();run()};
     const rr=$('mgroll');if(rr)rr.onclick=()=>{const pool=muList().filter(x=>x.u!==L.u);L.u=pool[Math.floor(Math.random()*pool.length)].u;save();muGate(true)};
     const re=$('mgre');if(re)re.onclick=()=>muOpen(song.u);
+    const pk=$('mgpick');if(pk)pk.onclick=()=>{const b=$('mgplist');b.hidden=!b.hidden;if(!b.hidden)b.innerHTML=muList().map((x,i)=>`<button type="button" data-mgp="${i}" class="${x.u===L.u?'on':''}">${x.art?`<img src="${x.art.replace('600x600','120x120')}" alt="">`:'<i>♪</i>'}<span>${esc(muTitle(x))}<small>${esc(x.artist||'')}</small></span></button>`).join('')};
+    const pl2=$('mgplist');if(pl2)pl2.onclick=e=>{const b=e.target.closest('[data-mgp]');if(!b)return;L.u=muList()[+b.dataset.mgp].u;save();muGate(true)};
     const es=$('mgesc');let ht=null;const down=e=>{e.preventDefault();es.classList.add('hold');ht=setTimeout(()=>{S.muSkip=S.muSkip||{};S.muSkip[cur]=1;S.muLock=null;save();muClose();toast('今日の音楽ロックを解除しました')},5000)},up=()=>{clearTimeout(ht);es.classList.remove('hold')};
     es.addEventListener('pointerdown',down);['pointerup','pointerleave','pointercancel'].forEach(t=>es.addEventListener(t,up))};
   const run=()=>{clearInterval(muTick);const dur=(song.dur||240000)+3000;
@@ -4325,11 +4344,41 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(b
 function renderMuSet(){const el=$('muset');if(!el)return;const L=muList();
   L.forEach(x=>{if(!x.looked&&muId(x.u)&&!x.tried){x.tried=1;muLookup(x).then(()=>{if(x.looked)renderMuSet()})}});
   el.innerHTML=`<label class="sw" style="margin-bottom:8px"><span>曲が終わるまでアプリをロック<br><small style="color:var(--mute)">その日に初めて開いたとき、まず今日の1曲。終わるまでジャケット画面で固定</small></span><input type="checkbox" id="mugsw" ${muGateOn()?'checked':''}></label>
-   <p class="note" style="margin-top:0">毎日必ず1曲。ここに登録した曲・プレイリストからランダムで選んで、Apple Musicで開きます。最後まで聴いた日は +5 XP。<br>登録のしかた：ミュージックアプリで曲やプレイリストの「…」→「共有」→「リンクをコピー」→ 下に貼り付け。</p>
+   <p class="note" style="margin-top:0">毎日必ず1曲。登録した曲からランダムで選んで、Apple Musicで開きます。最後まで聴いた日は +5 XP。</p>
+   <div class="musrch"><input id="muq" type="search" enterkeyhint="search" placeholder="🔍 曲名・アーティストで検索" autocomplete="off"><button type="button" id="mugo">検索</button></div>
+   <div class="muchips">${['朝 アップテンポ','ワークアウト','ROCKY','J-POP 応援ソング','洋楽 モチベーション','映画 サウンドトラック 壮大'].map(q=>`<button type="button" data-muq="${q}">${q}</button>`).join('')}</div>
+   <div id="mures"></div>
+   <h3 class="muh">登録した曲 ${L.length?'（'+L.length+'）':''}</h3>
    ${L.length?L.map((v,i)=>`<div class="mvl">${v.art?`<img class="muth" src="${v.art.replace('600x600','120x120')}" alt="">`:'<i class="muth">♪</i>'}<span>${esc(muTitle(v))}${v.artist?'<small> '+esc(v.artist)+(v.dur?'・'+Math.floor(v.dur/60000)+':'+String(Math.floor(v.dur/1000)%60).padStart(2,'0'):'')+'</small>':''}</span><button type="button" data-mudel="${i}">削除</button></div>`).join(''):'<p class="note">まだ登録はありません。</p>'}
-   <div class="mvin"><input id="muu" type="url" inputmode="url" placeholder="https://music.apple.com/..." autocomplete="off"><input id="mut" maxlength="30" placeholder="曲名やメモ（例：朝のテーマ曲）" autocomplete="off"><button class="btn" type="button" id="muadd">＋ 曲を追加</button></div>`}
+   <details class="mulink"><summary>リンクで追加（プレイリストなど）</summary>
+   <button class="btn" type="button" id="muclip" style="margin-top:8px">📋 コピーしたリンクを貼って追加</button>
+   <p class="note">ミュージックアプリで「…」→「共有」→「リンクをコピー」してから押すだけ。</p>
+   <div class="mvin"><input id="muu" type="url" inputmode="url" placeholder="https://music.apple.com/..." autocomplete="off"><input id="mut" maxlength="30" placeholder="曲名やメモ（例：朝のテーマ曲）" autocomplete="off"><button class="btn" type="button" id="muadd">＋ 曲を追加</button></div></details>`}
+/* iTunes検索API（JSONP） */
+function jsonp(url){return new Promise(ok=>{const cb='__jp'+Date.now()+Math.floor(Math.random()*1e5),sc=document.createElement('script');let fin=false;
+  const end=r=>{if(fin)return;fin=true;try{delete window[cb]}catch(_){}sc.remove();ok(r||null)};window[cb]=end;sc.src=url+(url.includes('?')?'&':'?')+'callback='+cb;sc.onerror=()=>end(null);setTimeout(()=>end(null),8000);document.head.appendChild(sc)})}
+let muRes=[];
+const fmtDur=ms=>Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0');
+async function muSearch(q){q=(q||'').trim();if(!q)return;const box=$('mures');box.innerHTML='<p class="note">検索中…</p>';
+  const r=await jsonp('https://itunes.apple.com/search?term='+encodeURIComponent(q)+'&country=jp&media=music&entity=song&limit=20&lang=ja_jp');
+  if(!r){box.innerHTML='<p class="note">検索できませんでした。電波を確認して、もう一度どうぞ。</p>';return}
+  muRes=(r.results||[]).filter(x=>x.trackViewUrl);drawRes()}
+function drawRes(){const box=$('mures');if(!box)return;const has=new Set(muList().map(x=>x.u));
+  box.innerHTML=muRes.length?muRes.map((x,i)=>`<div class="mvl"><img class="muth" src="${x.artworkUrl100||''}" alt=""><span>${esc(x.trackName)}<small> ${esc(x.artistName||'')}${x.trackTimeMillis?'・'+fmtDur(x.trackTimeMillis):''}</small></span>${x.previewUrl?`<button type="button" data-mupv="${i}">試聴</button>`:''}<button type="button" class="muadd1 ${has.has(x.trackViewUrl)?'done':''}" data-mures="${i}">${has.has(x.trackViewUrl)?'✓ 追加済':'＋ 追加'}</button></div>`).join(''):'<p class="note">見つかりませんでした。言葉を変えてみてください。</p>'}
+let muAud=null;
+$('muset').addEventListener('keydown',e=>{if(e.target.id==='muq'&&e.key==='Enter'){e.preventDefault();e.target.blur();muSearch(e.target.value)}});
 $('muset').addEventListener('change',e=>{if(e.target.id==='mugsw'){S.muGate=e.target.checked;save()}});
-$('muset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+$('muset').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='mugo'){$('muq').blur();muSearch($('muq').value);return}
+  if(b.dataset.muq){$('muq').value=b.dataset.muq;muSearch(b.dataset.muq);return}
+  if(b.dataset.mupv!=null){const x=muRes[+b.dataset.mupv];if(muAud&&muAud.src===x.previewUrl&&!muAud.paused){muAud.pause();b.textContent='試聴';return}
+    if(muAud)muAud.pause();muAud=new Audio(x.previewUrl);muAud.play().catch(()=>{});document.querySelectorAll('[data-mupv]').forEach(z=>z.textContent='試聴');b.textContent='■ 停止';muAud.onended=()=>{b.textContent='試聴'};return}
+  if(b.dataset.mures!=null){const x=muRes[+b.dataset.mures];if(muList().some(z=>z.u===x.trackViewUrl))return;
+    muList().push({u:x.trackViewUrl,t:x.trackName,name:x.trackName,artist:x.artistName||'',art:(x.artworkUrl100||'').replace(/100x100bb/,'600x600bb'),dur:x.trackTimeMillis||0,looked:1});save();
+    const keep=$('muq').value,y=window.scrollY;renderMuSet();$('muq').value=keep;drawRes();window.scrollTo(0,y);toast('「'+x.trackName+'」を追加しました');return}
+  if(b.id==='muclip'){let t='';try{t=await navigator.clipboard.readText()}catch(_){}
+    if(!t){toast('貼り付けできませんでした。下の欄に長押しで貼ってください');const d=b.closest('details');$('muu').focus();return}
+    $('muu').value=t;b.closest('details').querySelector('#muadd').click();return}
   if(b.id==='muadd'){const raw=$('muu').value.trim(),m=raw.match(/https?:\/\/\S+/);const u=m?m[0]:'';
     if(!u){toast('Apple Musicのリンクを貼ってください');return}if(!/music\.apple\.com|itunes\.apple\.com/.test(u)&&!confirm('Apple Musicのリンクではないようです。このまま追加しますか？'))return;
     const x={u,t:$('mut').value.trim()||(raw.replace(u,'').trim().slice(0,30))||'Apple Musicの曲'};muList().push(x);save();renderMuSet();toast('曲を追加しました');muLookup(x).then(()=>renderMuSet());return}
