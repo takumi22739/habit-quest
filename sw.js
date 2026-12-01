@@ -1,5 +1,5 @@
 // 習慣クエスト：オフラインでも開けるようにするキャッシュ
-const CACHE = 'habit-quest-12.1';
+const CACHE = 'habit-quest-12.2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -18,6 +18,8 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   // 更新チェック用のリクエスト（?v=）はキャッシュせず、そのままネットへ
   if (new URL(req.url).searchParams.has('v')) return;
+  // Apple Musicの曲情報（iTunes検索API）はキャッシュしない
+  if (new URL(req.url).hostname === 'itunes.apple.com') return;
   // ページ本体：まずネット、だめならキャッシュ（更新がすぐ反映される）
   if (req.mode === 'navigate') {
     e.respondWith(
