@@ -3853,8 +3853,9 @@ $('onbin').addEventListener('contextmenu',e=>{if(e.target.closest('#o-hold'))e.p
 
 
 /* ---- バージョン管理：更新しても記録はそのまま。初回起動時に更新内容をお知らせ ---- */
-const APP_VERSION='12.2';
+const APP_VERSION='12.3';
 const CHANGELOG=[
+ ['12.3','朝のやる気動画：登録した動画があるときは、その中からだけランダムに再生（前日と同じ動画は避ける）'],
  ['12.2','ミュージック・ゲート：その日に初めてアプリを開くと、まず今日の1曲。Apple Musicで再生し、曲が終わるまでジャケット画面で固定（最後まで聴くと +5 XP）。設定でON/OFF'],
  ['12.1','毎日の音楽：Apple Musicの曲・プレイリストを登録すると毎日ランダムで1曲（+5 XP・連続記録）。聴くまでホームの一番上に表示。朝のやる気動画に「写真から動画を追加」：iPhoneの写真の動画をアプリ内で再生'],
  ['12.0','ワールドマップ：成果（目標達成の日・ライフクエスト・読了・資格・実績）で前へ進み、成長（レベル）で次のエリアの門が開く6エリアの旅。朝のやる気動画：毎朝ランダムで1本、見ると +5 XP と連続記録'],
@@ -4233,8 +4234,8 @@ const VDB={db:null,open(){return this.db?Promise.resolve(this.db):new Promise((o
   async put(id,blob){const db=await this.open();return new Promise((ok,ng)=>{const t=db.transaction('v','readwrite');t.objectStore('v').put(blob,id);t.oncomplete=ok;t.onerror=()=>ng(t.error)})},
   async get(id){const db=await this.open();return new Promise((ok,ng)=>{const r=db.transaction('v').objectStore('v').get(id);r.onsuccess=()=>ok(r.result);r.onerror=()=>ng(r.error)})},
   async del(id){const db=await this.open();return new Promise(ok=>{const t=db.transaction('v','readwrite');t.objectStore('v').delete(id);t.oncomplete=ok;t.onerror=ok})}};
-function mvPick(){const L=mvList(),V=mvLocal(),own=(L.length+V.length)&&(Math.random()<.85);
-  if(own){const i=Math.floor(Math.random()*(L.length+V.length));if(i<V.length)return{local:V[i].id,t:V[i].t};const v=L[i-V.length];return{u:v.u,t:v.t||'お気に入りの動画'}}
+function mvPick(){const L=mvList(),V=mvLocal(),n=L.length+V.length,own=n>0;
+  if(own){const prev=S.mv&&S.mv[addDays(cur,-1)],key=j=>j<V.length?V[j].t:(L[j-V.length].t||'お気に入りの動画');let i=Math.floor(Math.random()*n);if(n>1&&prev&&key(i)===prev.t)i=(i+1+Math.floor(Math.random()*(n-1)))%n;if(i<V.length)return{local:V[i].id,t:V[i].t};const v=L[i-V.length];return{u:v.u,t:v.t||'お気に入りの動画'}}
   const q=MVQ[Math.floor(Math.random()*MVQ.length)];return{u:'https://www.youtube.com/results?search_query='+encodeURIComponent(q),t:'「'+q+'」で探す'}}
 function mvStreak(){let d=cur,n=0;if(!(S.mv&&S.mv[d]))d=addDays(d,-1);while(S.mv&&S.mv[d]){n++;d=addDays(d,-1)}return n}
 function mvPlayer(id,t){let o=$('mvov');if(!o){o=document.createElement('div');o.id='mvov';o.className='mvov';document.body.appendChild(o)}
@@ -4335,7 +4336,7 @@ $('muset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(b.dataset.mudel!=null){muList().splice(+b.dataset.mudel,1);save();renderMuSet()}});
 
 function renderMvSet(){const el=$('mvset');if(!el)return;const L=mvList(),V=mvLocal();
-  el.innerHTML=`<p class="note" style="margin-top:0">写真に保存している動画や、お気に入りの動画URLを登録すると、毎朝そこからランダムで選びます（ときどきYouTubeの検索も混ざります）。写真の動画はこのiPhoneの中にだけ保存され、外には送られません。</p>
+  el.innerHTML=`<p class="note" style="margin-top:0">写真に保存している動画や、お気に入りの動画URLを登録すると、毎朝その中からだけランダムで選びます（前の日と同じ動画は避けます）。登録がないときはYouTubeの検索から。写真の動画はこのiPhoneの中にだけ保存され、外には送られません。</p>
    <label class="btn" style="display:block;text-align:center;cursor:pointer">📷 写真から動画を追加<input type="file" id="mvfile" accept="video/*" multiple hidden></label>
    <p class="note" id="mvfst" style="margin:6px 0 0">${V.length?'写真の動画 '+V.length+' 本':''}</p>
    ${V.map(v=>`<div class="mvl"><span>🎬 ${esc(v.t)}</span><button type="button" data-mvlprev="${v.id}">再生</button><button type="button" data-mvldel="${v.id}">削除</button></div>`).join('')}
