@@ -1049,6 +1049,17 @@ input:focus,select:focus,textarea:focus{border-color:#6d5cf0}
 .mvin{display:grid;gap:6px;margin-top:8px}.mvin input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:14px}
 .igmv{display:block;width:100%;margin:10px 0 4px;padding:13px;border-radius:14px;border:1px solid #f9731688;background:linear-gradient(90deg,#3a160a,#1d0c07);color:#fff;font-weight:700;font-size:15px}
 .igmv small{display:block;font-weight:400;color:#fdba74;font-size:12px;margin-top:2px}
+
+/* v12.1 音楽・写真の動画 */
+.xfcard.mu{border-color:#fb7185aa;background:linear-gradient(135deg,#2a0b16,#12080c)}.xfcard.mu small{color:#fb7185}
+.xfcard.mu .p{background:linear-gradient(90deg,#fa2d48,#fb7185)}
+.xfcard.mu.must{animation:mupulse 2.4s ease-in-out infinite}@keyframes mupulse{50%{box-shadow:0 0 22px #fa2d4855}}
+.igmv.mu{border-color:#fb7185aa;background:linear-gradient(90deg,#3a0b18,#1d070c)}.igmv.mu small{color:#fda4af}
+.mvov{position:fixed;inset:0;z-index:9999;background:#000;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 16px)}
+.mvov[hidden]{display:none}.mvov video{width:100%;max-height:72vh;border-radius:12px;background:#000}
+.mvovt{color:#fdba74;font-size:13px;letter-spacing:.06em;text-align:center}
+.mvov button{width:100%;max-width:420px;padding:14px;border-radius:14px;border:0;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(90deg,#ef4444,#f97316)}
+.mvl button+button{margin-left:2px}
 </style>
 </head>
 <body>
@@ -1371,6 +1382,8 @@ input:focus,select:focus,textarea:focus{border-color:#6d5cf0}
   <section class="view" id="v-settings" hidden>
     <h2 style="margin-top:4px">1日の目標XP</h2>
     <div class="panel" id="goalset"></div>
+    <h2>毎日の音楽 <small>Apple Music</small></h2>
+    <div class="panel" id="muset"></div>
     <h2>朝のやる気動画</h2>
     <div class="panel" id="mvset"></div>
     <h2>難易度</h2>
@@ -2071,7 +2084,7 @@ function renderJournal(){
 
 /* ---------- 設定 ---------- */
 function renderSettings(){
-  $('hard').checked=hard();renderGoalSet();renderMvSet();
+  $('hard').checked=hard();renderGoalSet();renderMuSet();renderMvSet();
   let h='';
   for(const a of AK){
     h+=`<div class="grp" style="--c:${col(a)}">${AREAS[a]}</div>`;
@@ -3819,8 +3832,9 @@ $('onbin').addEventListener('contextmenu',e=>{if(e.target.closest('#o-hold'))e.p
 
 
 /* ---- バージョン管理：更新しても記録はそのまま。初回起動時に更新内容をお知らせ ---- */
-const APP_VERSION='12.0';
+const APP_VERSION='12.1';
 const CHANGELOG=[
+ ['12.1','毎日の音楽：Apple Musicの曲・プレイリストを登録すると毎日ランダムで1曲（+5 XP・連続記録）。聴くまでホームの一番上に表示。朝のやる気動画に「写真から動画を追加」：iPhoneの写真の動画をアプリ内で再生'],
  ['12.0','ワールドマップ：成果（目標達成の日・ライフクエスト・読了・資格・実績）で前へ進み、成長（レベル）で次のエリアの門が開く6エリアの旅。朝のやる気動画：毎朝ランダムで1本、見ると +5 XP と連続記録'],
  ['11.0','1日の目標を「経験値の数」に：クエストを全部やらなくても、XPの合計が目標に届けば達成（設定で調整・おまかせ自動）。1.5倍でオーバードライブ、2倍で限界突破のボーナス。目標までの最短ルート表示、ライフクエスト（人生でやりたいことリスト）、夜の「今日のいいこと3つ」'],
  ['10.0','朝に「PROOF OF LIFE（証）」：自分との約束を守った回数・昨日のあなた・積み上げた実績・目標・なりたい自分。長押しで宣言、夜に明日の自分へバトンを託す、自己ベスト更新（NEW RECORD）'],
@@ -3961,7 +3975,7 @@ function funHome(){const el=$('funhome');if(!el)return;const e=eventOf(cur),P=sp
   else if(canBet())h+=`<div class="xfcard bet"><small>BET</small><b>今日の自分に賭ける</b><span>目標XP達成で倍。失敗で没収（正午まで・最初の達成前のみ）</span><div class="xbetb">${[30,50,100].filter(a=>coinsNow()>=a).map(a=>`<button type="button" data-bet="${a}">${a}</button>`).join('')}</div></div>`;
   const C=S.combo&&S.combo.d===cur&&Date.now()-S.combo.t<15*60e3&&S.combo.n>=1?S.combo:null;
   if(C)h+=`<div class="xfcard combo"><small>COMBO</small><b>×${C.n}</b><span>15分以内に次を達成で ×${C.n+1}（XP +${Math.round((comboMul(C.n+1)-1)*100)}%）</span></div>`;
-  h=mvHomeCard()+wmHomeCard()+h;
+  h=muHomeCard()+mvHomeCard()+wmHomeCard()+h;
   h+=`<button type="button" class="xfcard pc" id="pethome">${petCard(false)}</button>`;
   h+=lqHomeCard();
   if(new Date().getHours()>=18)h+=goodCard();
@@ -4191,27 +4205,80 @@ function wmHomeCard(){if(!S.profile)return '';const st=wmState(),r=Math.floor(st
 /* ==== v12.0 朝のやる気動画：毎朝ランダムで1本 ==== */
 const MVQ=['朝 モチベーション スピーチ','やる気が出る 名言 動画','スポーツ 名場面 鳥肌','努力が報われた瞬間','morning motivation speech','人生が変わる スピーチ 日本語字幕','アスリート トレーニング モチベーション','偉人 スピーチ 字幕','挑戦 ドキュメンタリー 短編','朝 ポジティブ 名言 1分'];
 const mvList=()=>(S.videos=S.videos||[]);
-function mvPick(){const L=mvList(),own=L.length&&(Math.random()<.75||!MVQ.length);
-  if(own){const v=L[Math.floor(Math.random()*L.length)];return{u:v.u,t:v.t||'お気に入りの動画'}}
+const mvLocal=()=>(S.vlocal=S.vlocal||[]);
+/* 写真の動画はこの端末の中（IndexedDB）にだけ保存。サーバーやGitHubには送らない */
+const VDB={db:null,open(){return this.db?Promise.resolve(this.db):new Promise((ok,ng)=>{const r=indexedDB.open('hq-videos',1);r.onupgradeneeded=()=>r.result.createObjectStore('v');r.onsuccess=()=>{this.db=r.result;ok(this.db)};r.onerror=()=>ng(r.error)})},
+  async put(id,blob){const db=await this.open();return new Promise((ok,ng)=>{const t=db.transaction('v','readwrite');t.objectStore('v').put(blob,id);t.oncomplete=ok;t.onerror=()=>ng(t.error)})},
+  async get(id){const db=await this.open();return new Promise((ok,ng)=>{const r=db.transaction('v').objectStore('v').get(id);r.onsuccess=()=>ok(r.result);r.onerror=()=>ng(r.error)})},
+  async del(id){const db=await this.open();return new Promise(ok=>{const t=db.transaction('v','readwrite');t.objectStore('v').delete(id);t.oncomplete=ok;t.onerror=ok})}};
+function mvPick(){const L=mvList(),V=mvLocal(),own=(L.length+V.length)&&(Math.random()<.85);
+  if(own){const i=Math.floor(Math.random()*(L.length+V.length));if(i<V.length)return{local:V[i].id,t:V[i].t};const v=L[i-V.length];return{u:v.u,t:v.t||'お気に入りの動画'}}
   const q=MVQ[Math.floor(Math.random()*MVQ.length)];return{u:'https://www.youtube.com/results?search_query='+encodeURIComponent(q),t:'「'+q+'」で探す'}}
 function mvStreak(){let d=cur,n=0;if(!(S.mv&&S.mv[d]))d=addDays(d,-1);while(S.mv&&S.mv[d]){n++;d=addDays(d,-1)}return n}
-function mvWatch(re){const p=mvPick();try{window.open(p.u,'_blank','noopener')}catch(e){location.href=p.u}
-  S.mv=S.mv||{};const first=!S.mv[cur];S.mv[cur]={t:p.t,u:p.u};
+function mvPlayer(id,t){let o=$('mvov');if(!o){o=document.createElement('div');o.id='mvov';o.className='mvov';document.body.appendChild(o)}
+  o.innerHTML=`<div class="mvovt">${esc(t)}</div><video id="mvvid" playsinline controls autoplay></video><button type="button" id="mvclose">閉じて、1日を始める</button>`;o.hidden=false;
+  const v=$('mvvid');let url=null;
+  VDB.get(id).then(bl=>{if(!bl){o.querySelector('.mvovt').textContent='動画が見つかりません（この端末から消えた可能性があります）';return}url=URL.createObjectURL(bl);v.src=url;v.play().catch(()=>{})}).catch(()=>{o.querySelector('.mvovt').textContent='動画を読み込めませんでした'});
+  $('mvclose').onclick=()=>{v.pause();o.hidden=true;o.innerHTML='';if(url)URL.revokeObjectURL(url)}}
+function mvWatch(){const p=mvPick();
+  if(p.local)mvPlayer(p.local,p.t);else{try{window.open(p.u,'_blank','noopener')}catch(e){location.href=p.u}}
+  S.mv=S.mv||{};const first=!S.mv[cur];S.mv[cur]={t:p.t,u:p.u||''};
   if(first){const day=S.log[cur]||(S.log[cur]={});day._mv={xp:5,name:'朝のやる気動画'};afterChange();toast('やる気チャージ +5 XP'+(mvStreak()>1?'・'+mvStreak()+'日連続':''))}
   save();render()}
-function mvIgniteHTML(){const w=S.mv&&S.mv[cur];return `<button type="button" class="igmv" data-mv="1">${w?'▶ もう1本見る':'▶ 今日のやる気動画を見る（+5 XP）'}<small>${w?'今日は「'+esc(w.t)+'」':'ランダムで1本。'+(mvStreak()?'いま'+mvStreak()+'日連続':'毎朝の習慣にしよう')}</small></button>`}
+function mvIgniteHTML(){const w=S.mv&&S.mv[cur];return muIgniteHTML()+`<button type="button" class="igmv" data-mv="1">${w?'▶ もう1本見る':'▶ 今日のやる気動画を見る（+5 XP）'}<small>${w?'今日は「'+esc(w.t)+'」':'ランダムで1本。'+(mvStreak()?'いま'+mvStreak()+'日連続':'毎朝の習慣にしよう')}</small></button>`}
 function mvHomeCard(){if(!S.profile)return '';const w=S.mv&&S.mv[cur];if(w&&new Date().getHours()>=12)return '';
   return `<div class="xfcard mv"><small>MORNING FUEL・朝のやる気動画</small><b>${w?'今日のチャージ完了':'1本見てから、1日を始めよう'}</b><span>${w?'「'+esc(w.t)+'」':'ランダムで1本・見ると +5 XP'}${mvStreak()?'・'+mvStreak()+'日連続':''}</span>
    <div class="mvbtns"><button type="button" class="p" data-mv="1">${w?'▶ もう1本':'▶ ランダム再生'}</button><button type="button" class="s" data-mvset="1">リスト編集</button></div></div>`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(b){e.preventDefault();mvWatch();return}if(e.target.closest('[data-mvset]')){goTab('settings');setTimeout(()=>{const m=$('mvset');m&&m.scrollIntoView({block:'center'})},200)}});
-function renderMvSet(){const el=$('mvset');if(!el)return;const L=mvList();
-  el.innerHTML=`<p class="note" style="margin-top:0">お気に入りの動画を登録すると、毎朝そこからランダムで選びます（ときどき新しい動画の検索も混ざります）。登録がなければYouTubeの検索からランダム。</p>
-   ${L.length?L.map((v,i)=>`<div class="mvl"><span>${esc(v.t||v.u)}</span><button type="button" data-mvdel="${i}">削除</button></div>`).join(''):'<p class="note">まだ登録はありません。</p>'}
-   <div class="mvin"><input id="mvu" type="url" inputmode="url" placeholder="動画のURL（YouTubeなど）" autocomplete="off"><input id="mvt" maxlength="30" placeholder="メモ（例：イチローのスピーチ）" autocomplete="off"><button class="btn" type="button" id="mvadd">＋ 動画を追加</button></div>`}
+
+/* ==== v12.1 毎日の音楽（Apple Music） ==== */
+const muList=()=>(S.songs=S.songs||[]);
+function muStreak(){let d=cur,n=0;if(!(S.mu&&S.mu[d]))d=addDays(d,-1);while(S.mu&&S.mu[d]){n++;d=addDays(d,-1)}return n}
+function muPlay(){const L=muList();if(!L.length){goSet('muset');toast('先にApple Musicの曲を登録しよう');return}
+  const last=S.mu&&S.mu[cur]&&S.mu[cur].u,pool=L.length>1?L.filter(x=>x.u!==last):L,p=pool[Math.floor(Math.random()*pool.length)];
+  try{window.open(p.u,'_blank','noopener')}catch(e){location.href=p.u}
+  S.mu=S.mu||{};const first=!S.mu[cur];S.mu[cur]={t:p.t||'Apple Music',u:p.u};
+  if(first){const day=S.log[cur]||(S.log[cur]={});day._mu={xp:5,name:'今日の音楽'};afterChange();toast('今日の1曲 +5 XP'+(muStreak()>1?'・'+muStreak()+'日連続':''))}
+  save();render()}
+function muIgniteHTML(){const w=S.mu&&S.mu[cur];return `<button type="button" class="igmv mu" data-mu="1">${w?'♪ 別の曲をかける':'♪ まず1曲かける（+5 XP）'}<small>${w?'今日は「'+esc(w.t)+'」':muList().length?'Apple Musicからランダム。'+(muStreak()?'いま'+muStreak()+'日連続':'毎日必ず1曲'):'設定でApple Musicの曲を登録しよう'}</small></button>`}
+function muHomeCard(){if(!S.profile)return '';const w=S.mu&&S.mu[cur],n=muList().length;
+  if(w)return `<div class="xfcard mu"><small>DAILY MUSIC・今日の音楽</small><b>♪ ${esc(w.t)}</b><span>今日の1曲クリア${muStreak()?'・'+muStreak()+'日連続':''}</span><div class="mvbtns"><button type="button" class="p" data-mu="1">♪ 別の曲</button><button type="button" class="s" data-muset="1">曲を編集</button></div></div>`;
+  return `<div class="xfcard mu must"><small>DAILY MUSIC・毎日必ず1曲</small><b>${n?'今日はまだ音楽を聴いていない':'聴く曲をApple Musicで決めよう'}</b><span>${n?'登録した '+n+' 曲からランダム・+5 XP'+(muStreak()?'・連続 '+muStreak()+'日を守れ':''):'Musicアプリで「共有 → リンクをコピー」して貼るだけ'}</span>
+   <div class="mvbtns"><button type="button" class="p" data-mu="1">${n?'♪ 今日の1曲をかける':'＋ 曲を登録する'}</button>${n?'<button type="button" class="s" data-muset="1">曲を編集</button>':''}</div></div>`}
+function goSet(id){goTab('settings');setTimeout(()=>{const m=$(id);m&&m.scrollIntoView({block:'center'})},200)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(b){e.preventDefault();mvWatch();return}
+  if(e.target.closest('[data-mu]')){e.preventDefault();muPlay();return}
+  if(e.target.closest('[data-mvset]')){goSet('mvset');return}if(e.target.closest('[data-muset]'))goSet('muset')});
+function renderMuSet(){const el=$('muset');if(!el)return;const L=muList();
+  el.innerHTML=`<p class="note" style="margin-top:0">毎日必ず1曲。ここに登録した曲・プレイリストからランダムで選んで、Apple Musicで開きます。聴いた日は +5 XP、聴いていない日はホームの一番上に出続けます。<br>登録のしかた：ミュージックアプリで曲やプレイリストの「…」→「共有」→「リンクをコピー」→ 下に貼り付け。</p>
+   ${L.length?L.map((v,i)=>`<div class="mvl"><span>♪ ${esc(v.t||v.u)}</span><button type="button" data-mudel="${i}">削除</button></div>`).join(''):'<p class="note">まだ登録はありません。</p>'}
+   <div class="mvin"><input id="muu" type="url" inputmode="url" placeholder="https://music.apple.com/..." autocomplete="off"><input id="mut" maxlength="30" placeholder="曲名やメモ（例：朝のテーマ曲）" autocomplete="off"><button class="btn" type="button" id="muadd">＋ 曲を追加</button></div>`}
+$('muset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='muadd'){const raw=$('muu').value.trim(),m=raw.match(/https?:\/\/\S+/);const u=m?m[0]:'';
+    if(!u){toast('Apple Musicのリンクを貼ってください');return}if(!/music\.apple\.com|itunes\.apple\.com/.test(u)&&!confirm('Apple Musicのリンクではないようです。このまま追加しますか？'))return;
+    muList().push({u,t:$('mut').value.trim()||(raw.replace(u,'').trim().slice(0,30))||'Apple Musicの曲'});save();renderMuSet();toast('曲を追加しました');return}
+  if(b.dataset.mudel!=null){muList().splice(+b.dataset.mudel,1);save();renderMuSet()}});
+
+function renderMvSet(){const el=$('mvset');if(!el)return;const L=mvList(),V=mvLocal();
+  el.innerHTML=`<p class="note" style="margin-top:0">写真に保存している動画や、お気に入りの動画URLを登録すると、毎朝そこからランダムで選びます（ときどきYouTubeの検索も混ざります）。写真の動画はこのiPhoneの中にだけ保存され、外には送られません。</p>
+   <label class="btn" style="display:block;text-align:center;cursor:pointer">📷 写真から動画を追加<input type="file" id="mvfile" accept="video/*" multiple hidden></label>
+   <p class="note" id="mvfst" style="margin:6px 0 0">${V.length?'写真の動画 '+V.length+' 本':''}</p>
+   ${V.map(v=>`<div class="mvl"><span>🎬 ${esc(v.t)}</span><button type="button" data-mvlprev="${v.id}">再生</button><button type="button" data-mvldel="${v.id}">削除</button></div>`).join('')}
+   ${L.map((v,i)=>`<div class="mvl"><span>🔗 ${esc(v.t||v.u)}</span><button type="button" data-mvdel="${i}">削除</button></div>`).join('')}
+   ${!L.length&&!V.length?'<p class="note">まだ登録はありません。</p>':''}
+   <div class="mvin"><input id="mvu" type="url" inputmode="url" placeholder="動画のURL（YouTubeなど）" autocomplete="off"><input id="mvt" maxlength="30" placeholder="メモ（例：イチローのスピーチ）" autocomplete="off"><button class="btn" type="button" id="mvadd">＋ URLの動画を追加</button></div>`}
 $('mvset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='mvadd'){const u=$('mvu').value.trim();if(!/^https?:\/\//.test(u)){toast('http から始まるURLを入れてください');return}mvList().push({u,t:$('mvt').value.trim()});save();renderMvSet();toast('動画を追加しました');return}
-  if(b.dataset.mvdel!=null){mvList().splice(+b.dataset.mvdel,1);save();renderMvSet()}});
-window.__hq12={wm:()=>wmState(),pos:()=>S.mapPos,mv:()=>S.mv,go:t=>goTab(t),S:()=>S};
+  if(b.dataset.mvdel!=null){mvList().splice(+b.dataset.mvdel,1);save();renderMvSet();return}
+  if(b.dataset.mvlprev){const v=mvLocal().find(x=>x.id===b.dataset.mvlprev);if(v)mvPlayer(v.id,v.t);return}
+  if(b.dataset.mvldel){if(!b.dataset.arm){b.dataset.arm=1;b.textContent='もう一度で削除';return}const id=b.dataset.mvldel;VDB.del(id);S.vlocal=mvLocal().filter(x=>x.id!==id);save();renderMvSet()}});
+$('mvset').addEventListener('change',async e=>{if(e.target.id!=='mvfile')return;const fs=[...e.target.files];if(!fs.length)return;
+  const st=$('mvfst');let ok=0;
+  for(const f of fs){st.textContent='保存中… '+(ok+1)+'/'+fs.length+'（'+Math.round(f.size/1e6)+'MB）';
+    try{const id='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await VDB.put(id,f);mvLocal().push({id,t:(f.name||'動画').replace(/\.[^.]+$/,'').slice(0,30)||'写真の動画',mb:Math.round(f.size/1e6)});ok++}
+    catch(err){toast('保存できませんでした（容量がいっぱいかもしれません）');break}}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(_){}
+  save();renderMvSet();if(ok)toast('写真の動画を '+ok+' 本追加しました')});
+window.__hq12={mu:()=>S.mu,vl:()=>S.vlocal,wm:()=>wmState(),pos:()=>S.mapPos,mv:()=>S.mv,go:t=>goTab(t),S:()=>S};
 
 window.__hq11={dailyGoal:()=>dailyGoal(),baseXP:d=>baseXP(d),tier:d=>goalTier(d),route:()=>goalRoute(),grade:d=>dayGrade(d),proof:()=>proofScene(()=>''),go:t=>goTab(t),result:()=>showResult(),S:()=>S,cur:()=>cur,goodCard:()=>goodCard(),saveGood:()=>saveGood()};
 function goodHTML(d){const v=S.good&&S.good[d];return v&&v.length?`<div class="xgood"><small>昨日のいいこと</small><ul>${v.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
