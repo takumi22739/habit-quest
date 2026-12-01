@@ -1029,6 +1029,26 @@ input:focus,select:focus,textarea:focus{border-color:#6d5cf0}
 .xfcard.lq{border-color:#c084fc88}.xfcard.lq small{color:#c084fc}
 .xfcard.gtd{border-color:#39ff9a66}.gtin{display:grid;gap:6px;margin-top:8px}.gtin input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:15px}
 .xgood{margin-top:10px;padding:10px 12px;border-radius:12px;background:#0b2018;border:1px solid #1f5c3f}.xgood small{display:block;font-size:11px;color:#39ff9a;letter-spacing:.1em}.xgood li{font-size:14px;margin:2px 0}.xgood ul{margin:4px 0 0;padding-left:18px}
+
+/* v12.0 ワールドマップ・朝のやる気動画 */
+.wmtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.wmtabs::-webkit-scrollbar{display:none}
+.wmtabs button{flex:none;padding:7px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card2);color:var(--ink2);font-size:12.5px}
+.wmtabs button[aria-pressed=true]{border-color:var(--c);color:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 40%,transparent)}.wmtabs button:disabled{opacity:.45}
+.wmsvg{width:100%;height:auto;display:block;border-radius:14px}
+.wmhd{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin:0 2px 10px}.wmhd b{font-size:19px;display:block}.wmhd small{color:var(--mute);font-size:12px}
+.wmhd .r{text-align:right;font:700 12px "Inter",sans-serif;color:var(--c);letter-spacing:.08em}
+.wmnext{margin-top:12px;padding:12px;border-radius:12px;background:var(--card2);font-size:14px}.wmnext b{color:var(--gold)}
+.wmsrc{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.wmsrc div{padding:10px;border-radius:12px;background:var(--card2)}.wmsrc small{display:block;color:var(--mute);font-size:11px}.wmsrc b{font:700 20px "Inter",sans-serif}
+.wmhow{font-size:12.5px;color:var(--mute);line-height:1.7;margin:10px 0 0}
+.wmworld{display:flex;gap:4px;margin-top:12px}.wmworld i{flex:1;height:6px;border-radius:9px;background:#1a2133;position:relative;overflow:hidden}.wmworld i b{position:absolute;inset:0;width:0;background:var(--c)}
+.xfcard.wm{border-color:#22d3ee55}.xfcard.wm small{color:#22d3ee}.wmmini{display:flex;gap:4px;margin:8px 0 4px}.wmmini i{flex:1;height:8px;border-radius:9px;background:#1a2133}.wmmini i.on{background:var(--c)}.wmmini i.now{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.xfcard.mv{border-color:#f9731688;background:linear-gradient(135deg,#2a1208,#140b08)}.xfcard.mv small{color:#fb923c}
+.mvbtns{display:flex;gap:8px;margin-top:10px}.mvbtns button{flex:1;padding:11px;border-radius:12px;border:0;font-weight:700;font-size:14px}
+.mvbtns .p{background:linear-gradient(90deg,#ef4444,#f97316);color:#fff}.mvbtns .s{background:var(--card2);color:var(--ink2);border:1px solid var(--line);flex:.6}
+.mvl{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}.mvl:last-child{border:0}.mvl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mvl button{background:none;border:0;color:var(--mute);font-size:12px}
+.mvin{display:grid;gap:6px;margin-top:8px}.mvin input{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font-size:14px}
+.igmv{display:block;width:100%;margin:10px 0 4px;padding:13px;border-radius:14px;border:1px solid #f9731688;background:linear-gradient(90deg,#3a160a,#1d0c07);color:#fff;font-weight:700;font-size:15px}
+.igmv small{display:block;font-weight:400;color:#fdba74;font-size:12px;margin-top:2px}
 </style>
 </head>
 <body>
@@ -1281,6 +1301,15 @@ input:focus,select:focus,textarea:focus{border-color:#6d5cf0}
     <div class="panel" id="rwhist"></div>
   </section>
 
+  <!-- ワールドマップ -->
+  <section class="view" id="v-map" hidden>
+    <h2 style="margin-top:4px">ワールドマップ <small>成果と成長で進む旅</small></h2>
+    <div class="wmtabs" id="wmtabs"></div>
+    <div class="panel" id="wmbox"></div>
+    <h2>旅の進み方</h2>
+    <div class="panel" id="wmsrc"></div>
+  </section>
+
   <!-- ライフクエスト -->
   <section class="view" id="v-life" hidden>
     <h2 style="margin-top:4px">ライフクエスト <small>人生でやりたいこと</small></h2>
@@ -1342,6 +1371,8 @@ input:focus,select:focus,textarea:focus{border-color:#6d5cf0}
   <section class="view" id="v-settings" hidden>
     <h2 style="margin-top:4px">1日の目標XP</h2>
     <div class="panel" id="goalset"></div>
+    <h2>朝のやる気動画</h2>
+    <div class="panel" id="mvset"></div>
     <h2>難易度</h2>
     <div class="panel">
       <label class="sw"><span>ハードモード<br><small style="color:var(--mute)">目標が2週先に進み、獲得XPが1.5倍。ただし1日の目標XPに届かなかった日は翌日 −5〜−20 XP（足りなかった分に応じて）</small></span><input type="checkbox" id="hard"></label>
@@ -1756,7 +1787,7 @@ function achState(){
 }
 /* 変化のあとに：ボス討伐・実績解除 */
 function afterChange(){
-  syncBonus();if(S.profile)storyToday();syncEnc();syncBounty();syncVow();syncFirst();syncStory();syncPet();syncBet();syncPR();refillShield();checkClassUp();
+  syncBonus();if(S.profile)storyToday();if(typeof syncMap==='function')syncMap();syncEnc();syncBounty();syncVow();syncFirst();syncStory();syncPet();syncBet();syncPR();refillShield();checkClassUp();
   const b=bossInfo();
   if(b.dmg>=b.hp&&!S.boss[b.w]){
     S.boss[b.w]=cur;
@@ -2040,7 +2071,7 @@ function renderJournal(){
 
 /* ---------- 設定 ---------- */
 function renderSettings(){
-  $('hard').checked=hard();renderGoalSet();
+  $('hard').checked=hard();renderGoalSet();renderMvSet();
   let h='';
   for(const a of AK){
     h+=`<div class="grp" style="--c:${col(a)}">${AREAS[a]}</div>`;
@@ -2058,7 +2089,7 @@ function renderSettings(){
 
 function render(){renderHead();renderSubnav();$('gear').setAttribute('aria-current',tab==='settings');
   ({today:renderToday,quests:()=>{renderToday();renderDiff();renderAct();renderSugg();renderTools()},growth:renderGrowth,skills:renderSkills,journal:renderJournal,settings:()=>{renderSettings();renderAIForm();renderVer()},
-    coach:renderCoach,meals:renderMeals,chara:()=>{renderChara();renderLook();renderFunChara()},battle:()=>{renderBattle();renderFunBattle()},dex:renderDex,trophy:renderTrophy,books:renderBooks,goals:renderGoals,life:renderLife,rewards:renderRewards,analysis:renderAnalysis,report:renderReport})[tab]()}
+    coach:renderCoach,meals:renderMeals,chara:()=>{renderChara();renderLook();renderFunChara()},battle:()=>{renderBattle();renderFunBattle()},dex:renderDex,trophy:renderTrophy,books:renderBooks,goals:renderGoals,life:renderLife,map:renderMap,rewards:renderRewards,analysis:renderAnalysis,report:renderReport})[tab]()}
 
 /* ---------- 演出 ---------- */
 function floatText(r,txt,big){const f=document.createElement('div');f.className='float'+(big?' big':'');f.textContent=txt;f.style.left=(r.left+r.width/2)+'px';f.style.top=(r.top-6)+'px';document.body.appendChild(f);setTimeout(()=>f.remove(),1000)}
@@ -2260,7 +2291,7 @@ $('skform').addEventListener('submit',e=>{
    ===================================================================== */
 /* ---- ナビゲーション（下部5タブ＋サブメニュー） ---- */
 const GROUPS={log:[['skills','スキル','star'],['books','読書','learn'],['meals','食事','water'],['journal','日誌','mind'],['life','ライフ','spark'],['goals','長期目標','target'],['rewards','報酬','bolt']],
-  grow:[['chara','キャラクター','user'],['battle','バトル','bolt'],['dex','図鑑','spark'],['trophy','トロフィー','star'],['growth','ステータス','target'],['analysis','分析','cal'],['report','レポート','check']]};
+  grow:[['map','マップ','spark'],['chara','キャラクター','user'],['battle','バトル','bolt'],['dex','図鑑','spark'],['trophy','トロフィー','star'],['growth','ステータス','target'],['analysis','分析','cal'],['report','レポート','check']]};
 ICONS.star='<path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8-4.3-4.1 5.9-.9z"/>';
 ICONS.mic='<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>';
 ICONS.cam='<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>';
@@ -3423,6 +3454,7 @@ function drawIgnite(){
     h=`<div class="igs igs3"><div class="ignk">BOSS RAID</div>
       ${won?'':`<div class="igboss">${monsterSVG(b.B,{uid:'igb'})}</div><div class="igtaunt">「${esc(b.B.tn||'')}」</div>
       <div class="igwarn"><b>正午まで ${Math.floor(noon/60)}時間${noon%60}分</b>　1つ達成で先制攻撃 +15 XP／放置すると反撃でボスが回復</div>`}
+      ${mvIgniteHTML()}
       <div class="igvowh">今日の目標：${dailyGoal()} XP（全部やらなくていい。届けば勝ち）</div>
       <div class="igvowh">今日の誓い（達成で +20 XP）</div><div class="vowl">${qs.length?qs.slice(0,5).map(q=>`<button type="button" data-vow="${esc(q.id)}" class="${igPick===q.id?'on':''}"><span>${esc(q.name)}</span><small>+${q.xp}</small></button>`).join(''):'<p class="note" style="margin:0">今日のクエストはすべて完了。最強だ。</p>'}</div>
       ${canBet()||(S.bet&&S.bet[cur])?`<div class="igvowh">今日の自分に賭ける（目標XP達成で倍）</div><div class="xbetb">${S.bet&&S.bet[cur]?`<b class="xbetok">${S.bet[cur].amt}コイン賭けた</b>`:[30,50,100].filter(a=>coinsNow()>=a).map(a=>`<button type="button" data-bet="${a}">${a}</button>`).join('')}</div>`:''}
@@ -3787,8 +3819,9 @@ $('onbin').addEventListener('contextmenu',e=>{if(e.target.closest('#o-hold'))e.p
 
 
 /* ---- バージョン管理：更新しても記録はそのまま。初回起動時に更新内容をお知らせ ---- */
-const APP_VERSION='11.0';
+const APP_VERSION='12.0';
 const CHANGELOG=[
+ ['12.0','ワールドマップ：成果（目標達成の日・ライフクエスト・読了・資格・実績）で前へ進み、成長（レベル）で次のエリアの門が開く6エリアの旅。朝のやる気動画：毎朝ランダムで1本、見ると +5 XP と連続記録'],
  ['11.0','1日の目標を「経験値の数」に：クエストを全部やらなくても、XPの合計が目標に届けば達成（設定で調整・おまかせ自動）。1.5倍でオーバードライブ、2倍で限界突破のボーナス。目標までの最短ルート表示、ライフクエスト（人生でやりたいことリスト）、夜の「今日のいいこと3つ」'],
  ['10.0','朝に「PROOF OF LIFE（証）」：自分との約束を守った回数・昨日のあなた・積み上げた実績・目標・なりたい自分。長押しで宣言、夜に明日の自分へバトンを託す、自己ベスト更新（NEW RECORD）'],
  ['9.9','相棒モンスター（卵から育成・3段階進化）、必殺技ゲージとカットイン、今日の自分に賭ける、コンボ、1日のリザルト（S〜D評価）、グレイヴェル復興マップ、ダンジョン探索、ボスの装備ドロップ、日替わりランダムイベント'],
@@ -3928,6 +3961,7 @@ function funHome(){const el=$('funhome');if(!el)return;const e=eventOf(cur),P=sp
   else if(canBet())h+=`<div class="xfcard bet"><small>BET</small><b>今日の自分に賭ける</b><span>目標XP達成で倍。失敗で没収（正午まで・最初の達成前のみ）</span><div class="xbetb">${[30,50,100].filter(a=>coinsNow()>=a).map(a=>`<button type="button" data-bet="${a}">${a}</button>`).join('')}</div></div>`;
   const C=S.combo&&S.combo.d===cur&&Date.now()-S.combo.t<15*60e3&&S.combo.n>=1?S.combo:null;
   if(C)h+=`<div class="xfcard combo"><small>COMBO</small><b>×${C.n}</b><span>15分以内に次を達成で ×${C.n+1}（XP +${Math.round((comboMul(C.n+1)-1)*100)}%）</span></div>`;
+  h=mvHomeCard()+wmHomeCard()+h;
   h+=`<button type="button" class="xfcard pc" id="pethome">${petCard(false)}</button>`;
   h+=lqHomeCard();
   if(new Date().getHours()>=18)h+=goodCard();
@@ -3935,7 +3969,7 @@ function funHome(){const el=$('funhome');if(!el)return;const e=eventOf(cur),P=sp
   if(new Date().getHours()>=18||allDone(cur))h+=`<button type="button" class="xfcard res" id="resbtn"><small>RESULT</small><b>今日のリザルトを見る</b><span>評価 ${dayGrade(cur).g}</span></button>`;
   el.innerHTML=h;
   const sp=$('spgo');if(sp)sp.onclick=useSpecial;el.querySelectorAll('[data-bet]').forEach(x=>x.onclick=()=>{placeBet(+x.dataset.bet);render()});
-  const rb=$('resbtn');if(rb)rb.onclick=showResult;const gs=$('gtsave');if(gs)gs.onclick=saveGood;const lh=$('lqhome');if(lh)lh.onclick=()=>goTab('life');const ph=$('pethome');if(ph)ph.onclick=()=>{lastSub.grow='chara';goTab('grow')}}
+  const rb=$('resbtn');if(rb)rb.onclick=showResult;const gs=$('gtsave');if(gs)gs.onclick=saveGood;const lh=$('lqhome');if(lh)lh.onclick=()=>goTab('life');const wh=$('wmhome');if(wh)wh.onclick=()=>goTab('map');const ph=$('pethome');if(ph)ph.onclick=()=>{lastSub.grow='chara';goTab('grow')}}
 function renderFunChara(){const p=$('petbox');if(p){p.innerHTML=petCard(true);const n=$('petname');if(n)n.onchange=()=>{S.pet.name=n.value.trim()||PETS[S.pet.sp][1];save();setTimeout(renderFunChara,0)};const pv=$('petv');if(pv)pv.onclick=()=>{const s=$('petsay');if(s){s.textContent='「'+PETLINES[Math.floor(Math.random()*PETLINES.length)]+'」'};pv.classList.remove('xhop');void pv.offsetWidth;pv.classList.add('xhop')}}
   const g=$('gearbox');if(g){g.innerHTML=gearHTML();g.querySelectorAll('[data-eq]').forEach(x=>x.onclick=()=>{const it=GEAR.find(z=>z[0]===x.dataset.eq);S.eq=S.eq||{};S.eq[it[2]]=S.eq[it[2]]===it[0]?null:it[0];save();renderFunChara()})}
   const t=$('townbox');if(t)t.innerHTML=townHTML()}
@@ -4083,6 +4117,102 @@ function goodCard(){const v=(S.good&&S.good[cur])||[];
    <div class="gtin">${[0,1,2].map(i=>`<input id="gt${i}" maxlength="40" placeholder="${['例：朝ちゃんと起きられた','例：昼のラーメンがうまかった','例：同僚にありがとうと言われた'][i]}" value="${esc(v[i]||'')}">`).join('')}</div><button type="button" class="xspbtn" id="gtsave" style="animation:none;margin-top:8px">${v.length?'書き直す':'記録する'}</button></div>`}
 function saveGood(){const v=[0,1,2].map(i=>($('gt'+i)||{}).value||'').map(t=>t.trim()).filter(Boolean);if(!v.length){toast('ひとつでも書いてみよう');return}
   S.good=S.good||{};const first=!S.good[cur];S.good[cur]=v;if(first){const day=S.log[cur]||(S.log[cur]={});day._gd={xp:5,name:'今日のいいこと'};afterChange()}save();render();toast(first?'今日のいいことを記録（+5 XP）':'書き直しました')}
+
+/* ==== v12.0 ワールドマップ：成果で「歩」が進み、成長（レベル）で門が開く ==== */
+const WORLD=[
+ ['夜明けの草原','旅立ちの朝',1,'#39ff9a','field',['アルバの村','風車の丘','小川の橋','羊飼いの小屋','古い石碑','花畑の道','見張り塔','草原の関所']],
+ ['迷いの森','霧の奥で自分と向き合う',8,'#22d3ee','forest',['森の入口','きのこの小径','霧の泉','精霊の木','迷いの十字路','狼の巣','月影の祠','森の出口']],
+ ['砂の都','灼熱の中で鍛える',20,'#f5c451','desert',['砂丘の野営地','オアシス','隊商の市場','砂の闘技場','崩れた神殿','蜃気楼の塔','太陽の門','砂の都の王宮']],
+ ['雷鳴の山脈','嵐を越える意志',35,'#a78bfa','mount',['山の麓','吊り橋','雪の山小屋','雷の洞窟','竜の巣','氷の回廊','嵐の尾根','雷鳴の頂']],
+ ['星の海岸','静かな強さ',55,'#60a5fa','sea',['潮騒の港','灯台','珊瑚の浜','沈んだ遺跡','星見の岬','海鳴りの洞','夜光の入江','星の桟橋']],
+ ['天空の城','Sランクの頂へ',80,'#f472b6','sky',['雲の階段','風の庭園','光の回廊','騎士の間','時の図書館','星の玉座の前','最後の門','天空の王座']]];
+const WN=WORLD.length*8;
+const wmCost=k=>k===0?0:2+Math.floor((k-1)/8);
+const wmCum=k=>{let c=0;for(let j=1;j<=k;j++)c+=wmCost(j);return c};
+function wmSrc(){const goalDays=Object.keys(S.log).filter(d=>d<=cur&&goalMet(d)).length,lq=(S.life||[]).filter(x=>x.done).length,
+  bk=(S.books||[]).filter(b=>b.status==='done').length,ce=certCount(),ac=Object.keys(S.ach||{}).length;
+  return{goalDays,lq,bk,ce,ac,steps:goalDays+lq*3+bk*2+ce*5+ac,lv:levelOf(totalXP())}}
+function wmState(){const R=wmSrc();let pos=0,block=null;
+  for(let k=1;k<WN;k++){const r=Math.floor(k/8),gate=k===WN-1?100:WORLD[r][2];
+    if(R.lv<gate){block={type:'lv',need:gate,k};break}
+    if(R.steps<wmCum(k)){block={type:'step',need:wmCum(k)-R.steps,k};break}pos=k}
+  return{...R,pos,block}}
+const wmName=k=>WORLD[Math.floor(k/8)][5][k%8];
+function syncMap(){if(!S.profile)return;const st=wmState();
+  if(S.mapPos==null){S.mapPos=st.pos;return}
+  if(st.pos<=S.mapPos)return;
+  let coins=0;for(let k=S.mapPos+1;k<=st.pos;k++)coins+=10*(Math.floor(k/8)+1);
+  const oldR=Math.floor(S.mapPos/8),newR=Math.floor(st.pos/8);S.mapPos=st.pos;S.bonusCoins=(S.bonusCoins||0)+coins;S.wmView=newR;
+  const W=WORLD[newR];
+  setTimeout(()=>fxSoon(()=>newR>oldR?showFx('NEW AREA',W[0],W[1]+'・「'+wmName(st.pos)+'」に到着','+'+coins+'コイン',true)
+    :showFx('MAP','「'+wmName(st.pos)+'」に到着',W[0]+'・'+(st.pos%8+1)+'/8','+'+coins+'コイン',false)),1600)}
+function wmDeco(type,c){let g='';const R=(a,b)=>a+(hashStr(type+b)%1000)/1000*(a===0?1:0);
+  if(type==='field')for(let i=0;i<9;i++){const x=20+i*38,y=225+(i%3)*8;g+=`<path d="M${x} ${y}q14-16 28 0" fill="none" stroke="${c}" stroke-opacity=".25" stroke-width="2"/>`}
+  if(type==='forest')for(let i=0;i<12;i++){const x=10+i*29,y=i%2?40:228;g+=`<path d="M${x} ${y+22}l12-30 12 30z" fill="${c}" fill-opacity=".16"/>`}
+  if(type==='desert')for(let i=0;i<5;i++){const x=i*80-20;g+=`<path d="M${x} 250q40-34 80 0" fill="${c}" fill-opacity=".12"/>`}
+  if(type==='mount')for(let i=0;i<6;i++){const x=i*62-10,h=50+(i%3)*22;g+=`<path d="M${x} 70l31-${h} 31 ${h}z" fill="${c}" fill-opacity=".15"/><path d="M${x+22} ${70-h+18}l9-18 9 18z" fill="#fff" fill-opacity=".2"/>`}
+  if(type==='sea')for(let i=0;i<4;i++)g+=`<path d="M0 ${200+i*14}q22-8 43 0t43 0 43 0 43 0 43 0 43 0 43 0 43 0" fill="none" stroke="${c}" stroke-opacity=".25" stroke-width="2"/>`;
+  if(type==='sky')for(let i=0;i<6;i++){const x=20+i*58,y=i%2?36:226;g+=`<ellipse cx="${x}" cy="${y}" rx="28" ry="10" fill="#fff" fill-opacity=".08"/><ellipse cx="${x+14}" cy="${y-6}" rx="16" ry="9" fill="#fff" fill-opacity=".08"/>`}
+  return g}
+const WMPT=[[44,200],[110,214],[170,176],[112,132],[60,92],[134,58],[214,84],[296,52]];
+function wmSVG(r,st){const W=WORLD[r],c=W[3],base=r*8;
+  let path='M'+WMPT.map(p=>p.join(' ')).join(' L');
+  let h=`<svg class="wmsvg" viewBox="0 0 340 260" role="img" aria-label="${W[0]}のマップ"><defs><radialGradient id="wmg${r}" cx="50%" cy="40%" r="80%"><stop offset="0" stop-color="${c}" stop-opacity=".22"/><stop offset="1" stop-color="#05070d"/></radialGradient><clipPath id="wmc"><circle r="17"/></clipPath></defs>
+   <rect width="340" height="260" fill="url(#wmg${r})"/>${wmDeco(W[4],c)}
+   <path d="${path}" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 9"/>`;
+  const reached=Math.max(-1,Math.min(7,st.pos-base));
+  if(reached>0)h+=`<path d="M${WMPT.slice(0,reached+1).map(p=>p.join(' ')).join(' L')}" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="filter:drop-shadow(0 0 4px ${c})"/>`;
+  WMPT.forEach(([x,y],i)=>{const k=base+i,on=k<=st.pos,now=k===st.pos,last=i===7;
+    h+=`<g transform="translate(${x} ${y})">${now?`<circle r="22" fill="none" stroke="${c}" stroke-opacity=".5"><animate attributeName="r" values="19;26;19" dur="2s" repeatCount="indefinite"/></circle><image href="${HERO_IMG[tierOf(st.lv)]}" x="-17" y="-17" width="34" height="34" preserveAspectRatio="xMidYMid slice" clip-path="url(#wmc)"/><circle r="17" fill="none" stroke="${c}" stroke-width="2.5"/>`
+      :`<circle r="${last?11:8}" fill="${on?c:'#0d1220'}" stroke="${on?'#fff':'#2a3450'}" stroke-width="${on?1.5:1.5}"/>${last?`<path d="M-5 2v-6l3 3 2-4 2 4 3-3v6z" fill="${on?'#0b0b0b':'#4a5578'}"/>`:''}`}
+     <text y="${y>150?30:-24}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${on?'#fff':'#5b6585'}" style="font-family:'Noto Sans JP',sans-serif">${on||k===st.pos+1?W[5][i]:'？？？'}</text></g>`});
+  return h+'</svg>'}
+function renderMap(){const st=wmState(),cr=Math.floor(st.pos/8);let v=S.wmView==null?cr:Math.min(S.wmView,cr+(st.block&&Math.floor(st.block.k/8)>cr?1:0));
+  const maxOpen=Math.floor(Math.min(WN-1,st.pos+1)/8);if(v>maxOpen)v=cr;
+  $('wmtabs').innerHTML=WORLD.map((W,i)=>`<button type="button" data-wmv="${i}" style="--c:${W[3]}" aria-pressed="${i===v}" ${i>maxOpen?'disabled':''}>${i>maxOpen?'？？？':(i+1)+'. '+W[0]}</button>`).join('');
+  const W=WORLD[v],c=W[3],B=st.block;
+  let nx='';
+  if(!B)nx=`<b>天空の王座に到達。</b>あなたはこの世界の頂に立った。`;
+  else if(B.type==='lv')nx=`次の「${wmName(B.k)}」は <b>Lv.${B.need}</b> から（いま Lv.${st.lv}）。<br>成果の歩数は足りている。あとは<b>成長</b>で門を開けよう。`;
+  else nx=`次の「${wmName(B.k)}」まで <b>あと ${B.need} 歩</b>。<br>今日の目標XPを達成すれば +1歩。`;
+  $('wmbox').style.setProperty('--c',c);
+  $('wmbox').innerHTML=`<div class="wmhd" style="--c:${c}"><div><b>${W[0]}</b><small>${W[1]}・Lv.${W[2]}〜</small></div><div class="r">${v<cr?'CLEAR':v===cr?'NOW '+(st.pos%8+1)+'/8':'NEXT'}</div></div>
+   ${wmSVG(v,st)}<div class="wmnext">${nx}</div>
+   <div class="wmworld">${WORLD.map((X,i)=>{const p=Math.max(0,Math.min(8,st.pos+1-i*8));return `<i style="--c:${X[3]}"><b style="width:${p/8*100}%"></b></i>`}).join('')}</div>`;
+  $('wmsrc').innerHTML=`<div class="wmsrc"><div><small>成果（歩数）</small><b>${st.steps}歩</b></div><div><small>成長（レベル）</small><b>Lv.${st.lv}</b></div></div>
+   <p class="wmhow">歩数のもと：目標XPを達成した日 ${st.goalDays}日（×1）・ライフクエスト ${st.lq}個（×3）・読み終えた本 ${st.bk}冊（×2）・合格した資格 ${st.ce}個（×5）・実績 ${st.ac}個（×1）<br>
+   新しいエリアの門は、レベルが届くと開きます（森 Lv.8／砂の都 Lv.20／山脈 Lv.35／海岸 Lv.55／天空 Lv.80／王座 Lv.100）。地点に着くたびにコインがもらえます。</p>`}
+$('wmtabs').addEventListener('click',e=>{const b=e.target.closest('[data-wmv]');if(!b||b.disabled)return;S.wmView=+b.dataset.wmv;save();renderMap()});
+function wmHomeCard(){if(!S.profile)return '';const st=wmState(),r=Math.floor(st.pos/8),W=WORLD[r],B=st.block;
+  return `<button type="button" class="xfcard wm" id="wmhome" style="--c:${W[3]}"><small>WORLD MAP・${W[0]}</small><b>${wmName(st.pos)}</b>
+   <div class="wmmini">${[0,1,2,3,4,5,6,7].map(i=>`<i class="${r*8+i<st.pos?'on':r*8+i===st.pos?'now':''}"></i>`).join('')}</div>
+   <span>${!B?'天空の王座に到達':B.type==='lv'?'次のエリアは Lv.'+B.need+' で門が開く':'次の地点まで あと'+B.need+'歩・目標XP達成で +1歩'}</span></button>`}
+
+/* ==== v12.0 朝のやる気動画：毎朝ランダムで1本 ==== */
+const MVQ=['朝 モチベーション スピーチ','やる気が出る 名言 動画','スポーツ 名場面 鳥肌','努力が報われた瞬間','morning motivation speech','人生が変わる スピーチ 日本語字幕','アスリート トレーニング モチベーション','偉人 スピーチ 字幕','挑戦 ドキュメンタリー 短編','朝 ポジティブ 名言 1分'];
+const mvList=()=>(S.videos=S.videos||[]);
+function mvPick(){const L=mvList(),own=L.length&&(Math.random()<.75||!MVQ.length);
+  if(own){const v=L[Math.floor(Math.random()*L.length)];return{u:v.u,t:v.t||'お気に入りの動画'}}
+  const q=MVQ[Math.floor(Math.random()*MVQ.length)];return{u:'https://www.youtube.com/results?search_query='+encodeURIComponent(q),t:'「'+q+'」で探す'}}
+function mvStreak(){let d=cur,n=0;if(!(S.mv&&S.mv[d]))d=addDays(d,-1);while(S.mv&&S.mv[d]){n++;d=addDays(d,-1)}return n}
+function mvWatch(re){const p=mvPick();try{window.open(p.u,'_blank','noopener')}catch(e){location.href=p.u}
+  S.mv=S.mv||{};const first=!S.mv[cur];S.mv[cur]={t:p.t,u:p.u};
+  if(first){const day=S.log[cur]||(S.log[cur]={});day._mv={xp:5,name:'朝のやる気動画'};afterChange();toast('やる気チャージ +5 XP'+(mvStreak()>1?'・'+mvStreak()+'日連続':''))}
+  save();render()}
+function mvIgniteHTML(){const w=S.mv&&S.mv[cur];return `<button type="button" class="igmv" data-mv="1">${w?'▶ もう1本見る':'▶ 今日のやる気動画を見る（+5 XP）'}<small>${w?'今日は「'+esc(w.t)+'」':'ランダムで1本。'+(mvStreak()?'いま'+mvStreak()+'日連続':'毎朝の習慣にしよう')}</small></button>`}
+function mvHomeCard(){if(!S.profile)return '';const w=S.mv&&S.mv[cur];if(w&&new Date().getHours()>=12)return '';
+  return `<div class="xfcard mv"><small>MORNING FUEL・朝のやる気動画</small><b>${w?'今日のチャージ完了':'1本見てから、1日を始めよう'}</b><span>${w?'「'+esc(w.t)+'」':'ランダムで1本・見ると +5 XP'}${mvStreak()?'・'+mvStreak()+'日連続':''}</span>
+   <div class="mvbtns"><button type="button" class="p" data-mv="1">${w?'▶ もう1本':'▶ ランダム再生'}</button><button type="button" class="s" data-mvset="1">リスト編集</button></div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(b){e.preventDefault();mvWatch();return}if(e.target.closest('[data-mvset]')){goTab('settings');setTimeout(()=>{const m=$('mvset');m&&m.scrollIntoView({block:'center'})},200)}});
+function renderMvSet(){const el=$('mvset');if(!el)return;const L=mvList();
+  el.innerHTML=`<p class="note" style="margin-top:0">お気に入りの動画を登録すると、毎朝そこからランダムで選びます（ときどき新しい動画の検索も混ざります）。登録がなければYouTubeの検索からランダム。</p>
+   ${L.length?L.map((v,i)=>`<div class="mvl"><span>${esc(v.t||v.u)}</span><button type="button" data-mvdel="${i}">削除</button></div>`).join(''):'<p class="note">まだ登録はありません。</p>'}
+   <div class="mvin"><input id="mvu" type="url" inputmode="url" placeholder="動画のURL（YouTubeなど）" autocomplete="off"><input id="mvt" maxlength="30" placeholder="メモ（例：イチローのスピーチ）" autocomplete="off"><button class="btn" type="button" id="mvadd">＋ 動画を追加</button></div>`}
+$('mvset').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.id==='mvadd'){const u=$('mvu').value.trim();if(!/^https?:\/\//.test(u)){toast('http から始まるURLを入れてください');return}mvList().push({u,t:$('mvt').value.trim()});save();renderMvSet();toast('動画を追加しました');return}
+  if(b.dataset.mvdel!=null){mvList().splice(+b.dataset.mvdel,1);save();renderMvSet()}});
+window.__hq12={wm:()=>wmState(),pos:()=>S.mapPos,mv:()=>S.mv,go:t=>goTab(t),S:()=>S};
+
 window.__hq11={dailyGoal:()=>dailyGoal(),baseXP:d=>baseXP(d),tier:d=>goalTier(d),route:()=>goalRoute(),grade:d=>dayGrade(d),proof:()=>proofScene(()=>''),go:t=>goTab(t),result:()=>showResult(),S:()=>S,cur:()=>cur,goodCard:()=>goodCard(),saveGood:()=>saveGood()};
 function goodHTML(d){const v=S.good&&S.good[d];return v&&v.length?`<div class="xgood"><small>昨日のいいこと</small><ul>${v.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>`:''}
 

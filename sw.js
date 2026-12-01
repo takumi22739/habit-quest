@@ -1,5 +1,5 @@
 // 習慣クエスト：オフラインでも開けるようにするキャッシュ
-const CACHE = 'habit-quest-11.0';
+const CACHE = 'habit-quest-12.0';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
